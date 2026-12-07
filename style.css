@@ -1,0 +1,126 @@
+:root {
+  --encre: #14213d;
+  --texte: #2b2f36;
+  --doux: #5d6470;
+  --fond: #f7f8fa;
+  --carte: #ffffff;
+  --ligne: #e3e6eb;
+  --accent: #0f766e;
+  --accent-clair: #e6f4f2;
+  --rayon: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.conteneur { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* Barre de navigation */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ligne);
+}
+.nav .conteneur { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav .marque { font-weight: 700; color: var(--encre); }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 15px; }
+.nav ul a { color: var(--doux); }
+.nav ul a:hover { color: var(--encre); text-decoration: none; }
+
+/* En-tête */
+.entete { background: var(--encre); color: #fff; padding: 72px 0 64px; }
+.entete .surtitre { color: #8fd3cb; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px; margin: 0 0 12px; }
+.entete h1 { font-size: 44px; line-height: 1.15; margin: 0 0 16px; }
+.entete p.intro { font-size: 19px; max-width: 700px; color: #d6dbe4; margin: 0 0 28px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.bouton {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+  background: #fff; color: var(--encre); border: 1px solid #fff;
+}
+.bouton.secondaire { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.bouton:hover { text-decoration: none; opacity: 0.9; }
+.bouton svg { width: 18px; height: 18px; }
+
+/* Chiffres */
+.chiffres { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: -32px; }
+.chiffre { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 18px 16px; text-align: center; box-shadow: 0 4px 14px rgba(20, 33, 61, 0.06); }
+.chiffre strong { display: block; font-size: 28px; color: var(--encre); line-height: 1.2; }
+.chiffre span { font-size: 14px; color: var(--doux); }
+
+/* Sections */
+section { padding: 64px 0 8px; }
+h2 { font-size: 30px; color: var(--encre); margin: 0 0 8px; }
+.sous-titre { color: var(--doux); margin: 0 0 28px; max-width: 720px; }
+
+.grille-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.carte { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 24px; }
+.carte h3 { margin: 0 0 10px; color: var(--encre); font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.carte h3 .icone { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-clair); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.carte h3 .icone svg { width: 20px; height: 20px; }
+.carte p { margin: 0 0 14px; }
+.preuves { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ligne); padding-top: 12px; font-size: 15px; }
+.preuves li { padding: 4px 0 4px 18px; position: relative; }
+.preuves li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+/* Projets */
+.projet { display: flex; flex-direction: column; }
+.projet .etiquette { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.projet p { flex: 1; }
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.pastille { font-size: 13px; background: var(--fond); border: 1px solid var(--ligne); border-radius: 999px; padding: 2px 10px; color: var(--doux); }
+.liens-projet { display: flex; gap: 16px; font-weight: 600; font-size: 15px; }
+
+/* Tableau */
+table { width: 100%; border-collapse: collapse; background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); overflow: hidden; font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--ligne); vertical-align: top; }
+th { background: var(--fond); color: var(--encre); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.code { white-space: nowrap; font-weight: 600; color: var(--encre); }
+
+/* Pied */
+.pied { margin-top: 72px; background: var(--encre); color: #d6dbe4; padding: 48px 0; }
+.pied h2 { color: #fff; }
+.pied p { max-width: 640px; }
+.pied small { display: block; margin-top: 28px; color: #8a93a3; }
+
+/* Étude de cas */
+.fil { font-size: 15px; color: #8fd3cb; margin-bottom: 14px; display: inline-block; }
+.article { max-width: 780px; }
+.article h2 { margin-top: 48px; font-size: 26px; }
+.article h3 { color: var(--encre); margin: 28px 0 8px; }
+.article ul, .article ol { padding-left: 22px; }
+.article li { margin: 4px 0; }
+.encadre { background: var(--accent-clair); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+.encadre p { margin: 0; }
+figure { margin: 24px 0; background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 16px; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 14px; color: var(--doux); margin-top: 10px; }
+.fiche { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.fiche div { background: rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #d6dbe4; }
+.fiche strong { display: block; color: #fff; font-size: 16px; }
+
+@media (max-width: 860px) {
+  .chiffres { grid-template-columns: repeat(2, 1fr); }
+  .grille-2, .grille-3, .fiche { grid-template-columns: 1fr; }
+  .entete h1 { font-size: 34px; }
+  .nav ul { display: none; }
+}
+
+figure.etroite img { max-width: 560px; margin: 0 auto; }
