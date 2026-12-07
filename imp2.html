@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étude de cas : jumeau numérique de surveillance · Christian Kevin Sawadogo</title>
+  <meta name="description" content="Étude de cas : chargé de projet d'une équipe de 8 pour un jumeau numérique de surveillance d'une boucle thermohydraulique (UQAC, 6GEN135).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="conteneur">
+    <a class="marque" href="index.html">Christian Kevin Sawadogo</a>
+    <ul>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets">Projets</a></li>
+      <li><a href="index.html#parcours">Parcours</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="fil" href="index.html">← Retour au portfolio</a>
+    <p class="surtitre">Étude de cas · 6GEN135 Ingénierie : méthodes et pratique 2 · Automne 2026</p>
+    <h1>Jumeau numérique de surveillance d'une boucle thermohydraulique</h1>
+    <p class="intro">Un outil d'aide à la décision, entièrement simulé, qui détecte les dérives et les anomalies d'une boucle de refroidissement et en garde une trace inviolable. Il conseille l'opérateur ; il ne commande aucun équipement.</p>
+    <div class="fiche">
+      <div><strong>Mon rôle</strong>Chargé de projet et intégrateur</div>
+      <div><strong>Équipe</strong>8 étudiants en génie</div>
+      <div><strong>Ampleur</strong>1 080 heures, 54 000 $ de main-d'œuvre</div>
+      <div><strong>Outils</strong>Python 3.13, Dash, SQLite, GitHub</div>
+    </div>
+  </div>
+</header>
+
+<main class="conteneur article">
+
+  <h2>Le contexte</h2>
+  <p>Le cours demande de mener un vrai mandat d'ingénierie, de l'offre de service jusqu'au rapport final, sous des contraintes de budget, de santé et sécurité du public, de normes CSA et de la Loi sur les ingénieurs. Le scénario, fictif, est le suivant : Hydro-Québec envisage la remise en service de la centrale Gentilly-2 et veut un prototype de surveillance de sa boucle thermohydraulique.</p>
+  <p>Le prototype simule la boucle, dégrade les mesures comme le feraient de vrais capteurs, calcule le comportement attendu avec un second modèle, puis décide de l'état du système parmi quatre : normal, dérive, anomalie ou incertain.</p>
+
+  <div class="encadre"><p><strong>Mon rôle en une phrase :</strong> j'ai planifié et suivi le mandat, j'ai animé l'équipe et ses révisions, et j'ai écrit l'orchestrateur qui fait tourner les six sous-systèmes ensemble.</p></div>
+
+  <h2>Gestion de projet</h2>
+  <h3>Un cadre hybride, choisi pour le projet</h3>
+  <ul>
+    <li><strong>Cadre Agile avec des pratiques Lean</strong> : sprints, tableau GitHub Projects, amélioration continue (Kaizen) et minutes Lean en séance de laboratoire.</li>
+    <li><strong>Jalons en cascade inspirés de PRINCE2</strong> pour les livrables contractuels : plan de projet (J0), cahier des charges (J1), conception préliminaire (J2), développement et gel (J3), essais et vérification (J4), rapport et présentation (J5).</li>
+    <li><strong>Une seule plateforme</strong> : documents, code, diagrammes et planification vivent dans le même dépôt GitHub.</li>
+  </ul>
+
+  <h3>Un suivi chiffré</h3>
+  <p>Chaque membre porte 135 heures au mandat, à un taux fixé par l'équipe à 50 $/h. Dans le plan de projet, j'ai rédigé l'estimation des ressources, l'échéancier et la stratégie de contrôle des versions. Les heures de chacun sont compilées et l'avancement est mesuré par la valeur acquise.</p>
+  <figure>
+    <img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/main/Ingenierie_preleminaire/Figure5-2_Courbe-en-S.png" alt="Courbe en S du projet : valeur planifiée, coût réel et valeur acquise du 31 août au 21 décembre">
+    <figcaption>Courbe en S au 13 novembre : valeur planifiée, coût réel et valeur acquise (règle 0/100), avec les jalons J0 à J5.</figcaption>
+  </figure>
+
+  <h3>Gérer un retard, honnêtement</h3>
+  <p>Le jalon J2 du 23 octobre n'a pas été atteint : le modèle de référence n'était pas commencé. Plutôt que de le masquer, le rapport l'a déclaré, avec un plan de rattrapage, une nouvelle date de livraison et une date limite pour valider le modèle. Les jalons J3 à J5 ont été maintenus, et le J3 a été tenu le 20 novembre.</p>
+
+  <h2>Architecture</h2>
+  <p>Le prototype est découpé en six sous-systèmes, chacun confié à un membre de l'équipe, qui communiquent uniquement par un contrat de données. Un orchestrateur les fait tourner à cadence fixe, une fois par seconde.</p>
+  <figure class="etroite">
+    <img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/main/Ingenierie_detaillee/figures/figure-2-1_composants.png" alt="Diagramme des composants : SS-1 boucle simulée, SS-2 acquisition, SS-3 référence, SS-4 décision d'état, SS-5 présentation, SS-6 journal, et l'orchestrateur">
+    <figcaption>Diagramme des composants, écrit en PlantUML. Les sous-systèmes de diagnostic ne reçoivent jamais les grandeurs vraies de la simulation.</figcaption>
+  </figure>
+
+  <h3>Trois décisions d'architecture</h3>
+  <p>Prises en équipe le 19 novembre. J'ai mis en œuvre la première dans l'orchestrateur et le cache partagé.</p>
+  <ol>
+    <li><strong>Le journal d'abord, l'affichage ensuite.</strong> L'interface lit un cache en mémoire alimenté seulement après l'écriture au journal. L'opérateur ne voit donc jamais rien qui ne soit déjà tracé, et l'interface peut redémarrer sans perte d'historique.</li>
+    <li><strong>Le scelleur dans un processus séparé.</strong> Le journal est chaîné par SHA-256 et scellé par une signature Ed25519 tous les 60 cycles. Seul un processus distinct connaît la clé privée : si le programme qui écrit le journal la détenait, il pourrait le réécrire et le resceller.</li>
+    <li><strong>Des essais reproductibles.</strong> Versions exactes des bibliothèques, et un en-tête au début de chaque journal (versions, commit Git, graine, empreinte du scénario). Le journal prouve lui-même dans quelles conditions il a été produit.</li>
+  </ol>
+  <p>Chaque décision est documentée avec ses options, ses critères, sa raison et ses limites : <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Ingenierie_detaillee/Decisions-architecture.md">lire les décisions d'architecture</a>.</p>
+
+  <h2>Qualité</h2>
+  <ul>
+    <li><strong>Personne ne valide son propre travail.</strong> Chaque livrable a un auteur et un réviseur désigné, qui relit avec une liste de vérification en 6 points. <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/issues/88">Exemple de révision</a>.</li>
+    <li><strong>Intégration continue sur deux systèmes.</strong> Chaque demande de fusion lance les tests sous Linux et sous Windows, puis un essai de démonstration complet. Une demande dont les tests échouent n'est pas fusionnée. <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/.github/workflows/tests.yml">Voir le flux</a>.</li>
+    <li><strong>Gel des fonctionnalités au J3.</strong> Version étiquetée, 118 tests réussis, paramètres gelés et résultats de référence pour les cinq scénarios d'essai. Tout correctif qui change un résultat doit l'expliquer. <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Ingenierie_detaillee/Gel-J3.md">Lire la note de gel</a>.</li>
+    <li><strong>Campagne de vérification et validation sur la version gelée</strong> : essai d'endurance de 120 minutes, essai d'utilisabilité avec des participants, bilan exigence par exigence.</li>
+  </ul>
+
+  <h2>Écarts déclarés</h2>
+  <p>Un projet réel ne se déroule jamais exactement comme prévu. Ceux-ci sont écrits noir sur blanc dans les rapports :</p>
+  <ul>
+    <li>le jalon J2 manqué, puis rattrapé avant le J3 ;</li>
+    <li>l'image Docker prévue au rapport de concept, finalement remplacée par des versions figées et l'en-tête de journal ;</li>
+    <li>une fausse alarme mesurée dans le scénario nominal, conservée parce qu'elle reste dans le critère d'acceptation.</li>
+  </ul>
+
+  <h2>Les preuves</h2>
+  <ul>
+    <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026">Dépôt complet du projet</a></li>
+    <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Plan-de-projet_IMP2.pdf">Plan de projet (PDF)</a></li>
+    <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/tree/main/logiciel">Code du prototype et instructions pour le lancer</a></li>
+    <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/pulls?q=is%3Apr+is%3Amerged">33 demandes de fusion intégrées</a></li>
+    <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/milestones">Jalons et sprints</a></li>
+  </ul>
+  <p>Équipe : Christian Kevin Sawadogo, Abdoul Raouf Kabre, Abdramane Drame, Aboubacar Sidiki Yansané, Djasra Wilson Thoroum, Ibrahima Diallo, Jérémie Arno Soppewe et Rayane Arèmou Akorede.</p>
+
+</main>
+
+<footer class="pied" id="contact">
+  <div class="conteneur">
+    <h2>Discutons d'un stage</h2>
+    <p>Ce projet vous parle ? Je suis disponible pour un stage en génie informatique.</p>
+    <div class="boutons">
+      <a class="bouton" href="mailto:christiansawadogo@gmail.com">christiansawadogo@gmail.com</a>
+      <a class="bouton secondaire" href="index.html">Retour au portfolio</a>
+    </div>
+    <small>Saguenay, Québec, Canada</small>
+  </div>
+</footer>
+
+</body>
+</html>
