@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+import EnTete from "../components/EnTete.astro";
+import PiedDePage from "../components/PiedDePage.astro";
+import { cheminEquivalent, autreLangue, type Langue } from "../i18n";
+
+interface Props {
+  lang: Langue;
+  titre: string;
+  description: string;
+  chemin: string;
+  jsonLd?: Record<string, unknown>;
+}
+const { lang, titre, description, chemin, jsonLd } = Astro.props;
+const site = Astro.site!.toString().replace(/\/$/, "");
+const autre = autreLangue(lang);
+const cheminFr = lang === "fr" ? chemin : cheminEquivalent(chemin, "fr");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site + chemin} />
+    <link rel="alternate" hreflang={lang} href={site + chemin} />
+    <link rel="alternate" hreflang={autre} href={site + cheminEquivalent(chemin, autre)} />
+    <link rel="alternate" hreflang="x-default" href={site + cheminFr} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={site + chemin} />
+    <meta property="og:locale" content={lang === "fr" ? "fr_CA" : "en_CA"} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <EnTete lang={lang} chemin={chemin} />
+    <main id="contenu"><slot /></main>
+    <PiedDePage lang={lang} />
+  </body>
+</html>

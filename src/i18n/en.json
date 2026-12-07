@@ -1,0 +1,14 @@
+{
+  "site.titre": "Christian Kevin Sawadogo · Computer Engineering Portfolio",
+  "site.description": "Portfolio of Christian Kevin Sawadogo, computer engineering student at UQAC: project management, software architecture, development, quality and test automation.",
+  "nav.accueil": "Home",
+  "nav.projets": "Projects",
+  "nav.experience": "Experience",
+  "nav.parcours": "Education",
+  "nav.contact": "Contact",
+  "nav.autre_langue": "Français",
+  "nav.autre_langue_court": "FR",
+  "pied.titre": "Let's talk about an internship",
+  "pied.texte": "I am looking for a Summer 2027 computer engineering internship. Email me, I reply quickly.",
+  "pied.mention": "Built with Astro and tested automatically on every change."
+}

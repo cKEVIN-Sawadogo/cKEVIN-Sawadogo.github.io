@@ -1,13 +1,8 @@
 ---
+import Base from "../layouts/Base.astro";
+import { t } from "../i18n";
+const lang = "fr";
 ---
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Christian Kevin Sawadogo · Portfolio</title>
-  </head>
-  <body>
-    <h1>Christian Kevin Sawadogo</h1>
-  </body>
-</html>
+<Base lang={lang} titre={t(lang, "site.titre")} description={t(lang, "site.description")} chemin="/">
+  <section class="entete"><div class="conteneur"><h1>Christian Kevin Sawadogo</h1></div></section>
+</Base>

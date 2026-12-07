@@ -50,3 +50,25 @@ def urls_du_plan():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     racine = ET.parse(plan).getroot()
     return sorted(urlparse(loc.text).path for loc in racine.findall("s:url/s:loc", ns))
+
+
+# Table des pages jumelles, identique à cheminEquivalent() dans src/i18n/index.ts.
+_PAIRES = {"/experience/": "/en/experience/", "/parcours/": "/en/education/"}
+
+
+def equivalent(chemin: str) -> str:
+    """Adresse de la même page dans l'autre langue."""
+    if chemin == "/":
+        return "/en/"
+    if chemin == "/en/":
+        return "/"
+    if chemin in _PAIRES:
+        return _PAIRES[chemin]
+    inverse = {v: k for k, v in _PAIRES.items()}
+    if chemin in inverse:
+        return inverse[chemin]
+    if chemin.startswith("/projets/"):
+        return "/en/projects/" + chemin[len("/projets/"):]
+    if chemin.startswith("/en/projects/"):
+        return "/projets/" + chemin[len("/en/projects/"):]
+    raise ValueError(f"Pas de page jumelle connue pour {chemin}")
