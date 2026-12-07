@@ -1,0 +1,151 @@
+# Source unique des faits du site et du CV. Chaque texte existe en français (fr) et en anglais (en).
+nom: Christian Kevin Sawadogo
+courriel: christiansawadogo@gmail.com
+github: https://github.com/cKEVIN-Sawadogo
+linkedin: null
+ville: Saguenay (Québec), Canada
+
+formation:
+  - diplome:
+      fr: Baccalauréat en génie informatique
+      en: Bachelor of Engineering, Computer Engineering
+    etablissement: Université du Québec à Chicoutimi (UQAC)
+    debut: "2024-08"
+    finPrevue: "2028-04"
+
+langues:
+  - langue: { fr: Français, en: French }
+    niveau: { fr: Courant, en: Fluent }
+  - langue: { fr: Anglais, en: English }
+    niveau: { fr: Fonctionnel, en: Working proficiency }
+
+chiffres:
+  - valeur: "8"
+    libelle: { fr: personnes coordonnées comme chargé de projet, en: people coordinated as project lead }
+    preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026
+  - valeur: "1 080 h"
+    libelle: { fr: de mandat planifiées et suivies, en: of engineering mandate planned and tracked }
+    preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Plan-de-projet_IMP2.pdf
+  - valeur: "33"
+    libelle: { fr: demandes de fusion intégrées, en: pull requests merged }
+    preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/pulls?q=is%3Apr+is%3Amerged
+  - valeur: "118"
+    libelle: { fr: tests automatisés, Linux et Windows, en: automated tests on Linux and Windows }
+    preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml
+  - valeur: "1"
+    libelle: { fr: application SaaS en production, en: SaaS application in production }
+    preuve: https://conviviotech.com
+
+competences:
+  - cle: automatisation-tests
+    ordre: { fr: 4, en: 1 }
+    titre: { fr: Automatisation des tests, en: Test automation }
+    resume:
+      fr: "Suites de tests écrites avant le code, intégration continue sous Linux et Windows, tests de sécurité, ce site lui-même testé à chaque modification (pytest, Playwright, PHPUnit)."
+      en: "Test suites written before the code, continuous integration on Linux and Windows, security tests, and this very site tested on every change (pytest, Playwright, PHPUnit)."
+    preuves:
+      - libelle: { fr: "Intégration continue du jumeau numérique", en: "Digital twin CI pipeline" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml
+      - libelle: { fr: "Suite de tests de ce site", en: "This site's test suite" }
+        url: https://github.com/cKEVIN-Sawadogo/cKEVIN-Sawadogo.github.io/tree/main/tests
+      - libelle: { fr: "Tests et CI de la vidéosurveillance", en: "Video surveillance tests and CI" }
+        url: https://github.com/cKEVIN-Sawadogo/Projet-de-conception/tree/main/tests
+  - cle: gestion-projet
+    ordre: { fr: 1, en: 2 }
+    titre: { fr: Gestion de projet, en: Project management }
+    resume:
+      fr: "Chargé de projet d'une équipe de 8 pour un mandat de 1 080 heures : plan de projet, jalons J0 à J5, sprints, matrice RACI, suivi des heures et de la valeur acquise, gel des fonctionnalités."
+      en: "Project lead of an 8-person team on a 1,080-hour mandate: project plan, milestones J0 to J5, sprints, RACI matrix, hours and earned value tracking, feature freeze."
+    preuves:
+      - libelle: { fr: "Plan de projet IMP2 (PDF)", en: "IMP2 project plan (PDF, French)" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Plan-de-projet_IMP2.pdf
+      - libelle: { fr: "Courbe en S : valeur planifiée, coût réel, valeur acquise", en: "S-curve: planned value, actual cost, earned value" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_preleminaire/Figure5-2_Courbe-en-S.png
+      - libelle: { fr: "Jalons et sprints dans GitHub", en: "Milestones and sprints on GitHub" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/milestones
+  - cle: architecture
+    ordre: { fr: 2, en: 3 }
+    titre: { fr: Architecture logicielle, en: Software architecture }
+    resume:
+      fr: "Spécification des exigences, découpage en sous-systèmes, contrat de données, décisions d'architecture argumentées (options, critères, limites) et diagrammes écrits en PlantUML."
+      en: "Requirements specification, subsystem decomposition, data contracts, reasoned architecture decisions (options, criteria, limits) and diagrams written as PlantUML code."
+    preuves:
+      - libelle: { fr: "Décisions d'architecture du jumeau numérique", en: "Digital twin architecture decisions" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Decisions-architecture.md
+      - libelle: { fr: "Diagrammes de contexte, composants, séquence et déploiement", en: "Context, component, sequence and deployment diagrams" }
+        url: https://github.com/cKEVIN-Sawadogo/Projet-de-conception/tree/main/docs/diagrammes
+      - libelle: { fr: "Registres de décisions (ADR) de Convivio", en: "Convivio architecture decision records" }
+        url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/docs
+  - cle: developpement
+    ordre: { fr: 3, en: 4 }
+    titre: { fr: Développement logiciel, en: Software development }
+    resume:
+      fr: "Python, PHP et Laravel, Flask, React, PostgreSQL, MySQL, C++ et Java. Deux applications web en production, l'orchestrateur d'un jumeau numérique, un système d'acquisition vidéo, un jeu en réseau chiffré."
+      en: "Python, PHP and Laravel, Flask, React, PostgreSQL, MySQL, C++ and Java. Two web applications in production, a digital twin orchestrator, a video acquisition system, an encrypted networked game."
+    preuves:
+      - libelle: { fr: "Convivio : SaaS de gestion d'événements", en: "Convivio: event management SaaS" }
+        url: https://github.com/cKEVIN-Sawadogo/convivio
+      - libelle: { fr: "Orchestrateur du jumeau numérique", en: "Digital twin orchestrator" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/logiciel/jumeau/orchestrateur.py
+      - libelle: { fr: "Acquisition et traitement vidéo", en: "Video acquisition and processing" }
+        url: https://github.com/cKEVIN-Sawadogo/Projet-de-conception/tree/main/videosurveillance
+  - cle: qualite
+    ordre: { fr: 5, en: 5 }
+    titre: { fr: Qualité professionnelle, en: Professional quality }
+    resume:
+      fr: "Stage en qualité ISO 9001, révision croisée de chaque livrable avec une liste de vérification, version gelée et résultats de référence reproductibles, documentation de passation."
+      en: "ISO 9001 quality internship, peer review of every deliverable against a checklist, frozen release with reproducible reference results, handover documentation."
+    preuves:
+      - libelle: { fr: "Gel des fonctionnalités et résultats de référence", en: "Feature freeze and reference results" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Gel-J3.md
+      - libelle: { fr: "Révisions croisées entre coéquipiers", en: "Peer reviews between teammates" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/issues?q=is%3Aissue%20label%3Ar%C3%A9vision
+      - libelle: { fr: "Intégration continue sous Linux et Windows", en: "CI on Linux and Windows" }
+        url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml
+
+experiences:
+  - cle: assistant-recherche
+    poste: { fr: Assistant de recherche, en: Research assistant }
+    organisation: Université du Québec à Chicoutimi
+    periode: { fr: Depuis l'automne 2025, en: Since Fall 2025 }
+    debut: "2025-09"
+    visibilite: public
+    description:
+      fr: "Volet données d'une revue de littérature à grande échelle : constitution et nettoyage d'un corpus d'environ 12 500 entrées dans Zotero, conversion des PDF en Markdown, détection de la langue et des mots-clés, exclusion des doublons par expressions régulières, préparation de l'analyse par grands modèles de langage sur la grappe de calcul Rorqual de l'Alliance."
+      en: "Data work for a large-scale literature review: building and cleaning a corpus of about 12,500 records in Zotero, converting PDFs to Markdown, language and keyword detection, regex-based deduplication, and preparing large language model analysis on the Alliance's Rorqual cluster."
+  - cle: ashini
+    poste: { fr: Stagiaire en qualité, en: Quality intern }
+    organisation: Ashini Consultants, Chicoutimi
+    periode: { fr: Été 2026, en: Summer 2026 }
+    debut: "2026-05"
+    visibilite: public
+    description:
+      fr: "Stage en qualité ISO. Réalisation principale : conception, développement, mise en production et passation du Portail TI de l'entreprise, un système de gestion du parc informatique et de soutien technique utilisé par tout le personnel. Aussi : outils du système qualité ISO 9001, politique de protection des renseignements personnels (Loi 25), documentation de l'environnement, audit de sécurité, appui à un audit externe."
+      en: "ISO quality internship. Main achievement: designed, built, deployed and handed over the company's IT portal, an IT asset management and help desk system used by all staff. Also: ISO 9001 quality system tools, a privacy policy under Quebec's Law 25, environment documentation, a security audit, and support to an external audit."
+  - cle: aide-pedagogique
+    poste: { fr: Aide pédagogique en mathématiques, en: Mathematics teaching assistant }
+    organisation: Université du Québec à Chicoutimi
+    periode: { fr: Hiver 2026, en: Winter 2026 }
+    debut: "2026-01"
+    visibilite: public
+    description:
+      fr: "Séances de dépannage dans le cours 8MAP120 Équations différentielles et séries de Fourier."
+      en: "Help sessions for the course 8MAP120 Differential Equations and Fourier Series."
+  - cle: tutorat
+    poste: { fr: Tuteur en mathématiques, en: Mathematics tutor }
+    organisation: Accompagnement scolaire
+    periode: { fr: Automne 2025 et hiver 2026, en: Fall 2025 and Winter 2026 }
+    debut: "2025-09"
+    visibilite: public
+    description:
+      fr: "Tutorat individuel d'élèves de secondaire 4 et 5. Aussi : invité à l'atelier ZigZag 2026 pour présenter le programme de génie informatique à des élèves du secondaire."
+      en: "One-on-one tutoring of grade 10 and 11 students. Also invited to the ZigZag 2026 workshop to present the computer engineering program to high school students."
+  - cle: tigre-geant
+    poste: { fr: Commis d'entrepôt, en: Warehouse clerk }
+    organisation: Tigre Géant, Chicoutimi
+    periode: { fr: Jusqu'en 2026, en: Until 2026 }
+    debut: "2024-09"
+    visibilite: cv
+    description:
+      fr: "Réception, rangement et préparation de la marchandise, en parallèle des études."
+      en: "Receiving, storing and preparing merchandise while studying."

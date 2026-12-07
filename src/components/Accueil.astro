@@ -1,0 +1,80 @@
+---
+import { getProfil } from "../lib/profil";
+import { lien, type Langue } from "../i18n";
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const p = getProfil();
+const fr = lang === "fr";
+const competences = [...p.competences].sort((a, b) => a.ordre[lang] - b.ordre[lang]);
+const experiences = p.experiences
+  .filter((e) => e.visibilite === "public")
+  .sort((a, b) => b.debut.localeCompare(a.debut));
+---
+<section class="entete">
+  <div class="conteneur">
+    <p class="surtitre">{fr ? "Génie informatique · UQAC · Saguenay, QC" : "Computer engineering · UQAC · Saguenay, QC"}</p>
+    <h1>{p.nom}</h1>
+    <p class="intro">
+      {fr
+        ? "Étudiant au baccalauréat en génie informatique. Je dirige des projets logiciels en équipe, je conçois leur architecture et je livre du code testé. Je cherche un stage d'été 2027, puis un premier emploi à la fin de mon baccalauréat."
+        : "Computer engineering student. I lead software projects in teams, design their architecture and ship tested code. I am looking for a Summer 2027 internship, then a first job after graduation."}
+    </p>
+    <div class="boutons">
+      <a class="bouton" href={`mailto:${p.courriel}`}>{fr ? "Me contacter" : "Contact me"}</a>
+      <a class="bouton secondaire" href={`/cv/christian-sawadogo-cv-${lang}.pdf`}>{fr ? "Télécharger mon CV" : "Download my résumé"}</a>
+      <a class="bouton secondaire" href={p.github}>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<div class="conteneur">
+  <ul class="chiffres" aria-label={fr ? "Chiffres clés" : "Key figures"}>
+    {p.chiffres.map((c) => (
+      <li class="chiffre" data-chiffre>
+        <strong>{c.valeur}</strong>
+        <span>{c.libelle[lang]}</span>
+        <a href={c.preuve}>{fr ? "Preuve" : "Evidence"}</a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<section id="competences">
+  <div class="conteneur">
+    <h2>{fr ? "Ce que je sais faire, avec les preuves" : "What I can do, with evidence"}</h2>
+    <p class="sous-titre">{fr ? "Chaque compétence renvoie à des documents et à du code réels." : "Each skill links to real documents and code."}</p>
+    <div class="grille-2">
+      {competences.map((c) => (
+        <article class="carte" data-competence>
+          <h3>{c.titre[lang]}</h3>
+          <p>{c.resume[lang]}</p>
+          <ul class="preuves">
+            {c.preuves.map((pr) => <li><a href={pr.url}>{pr.libelle[lang]}</a></li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="conteneur">
+    <h2>{fr ? "Projets" : "Projects"}</h2>
+    <slot name="projets" />
+  </div>
+</section>
+
+<section id="experience-bref">
+  <div class="conteneur">
+    <h2>{fr ? "Expérience" : "Experience"}</h2>
+    <div class="grille-2">
+      {experiences.map((e) => (
+        <article class="carte">
+          <h3>{e.poste[lang]}</h3>
+          <p>{e.organisation} · {e.periode[lang]}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href={lien(lang, "/experience/")}>{fr ? "Voir toute l'expérience" : "See all experience"}</a></p>
+  </div>
+</section>

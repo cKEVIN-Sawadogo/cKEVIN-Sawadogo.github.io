@@ -72,3 +72,9 @@ def equivalent(chemin: str) -> str:
     if chemin.startswith("/en/projects/"):
         return "/projets/" + chemin[len("/en/projects/"):]
     raise ValueError(f"Pas de page jumelle connue pour {chemin}")
+
+
+@pytest.fixture(scope="session")
+def profil():
+    import yaml
+    return yaml.safe_load((RACINE / "src" / "data" / "profil.yaml").read_text(encoding="utf-8"))
