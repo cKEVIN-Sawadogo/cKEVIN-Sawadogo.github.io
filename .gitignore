@@ -1,0 +1,8 @@
+.superpowers/
+.omc/
+node_modules/
+dist/
+.astro/
+.termes-interdits.txt
+__pycache__/
+.pytest_cache/

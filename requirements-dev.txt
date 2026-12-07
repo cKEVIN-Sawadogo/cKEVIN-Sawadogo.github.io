@@ -1,0 +1,7 @@
+pytest>=8
+pytest-playwright>=0.5
+axe-playwright-python>=0.1.4
+pypdf>=5
+pyyaml>=6
+requests>=2.32
+typst>=0.13
