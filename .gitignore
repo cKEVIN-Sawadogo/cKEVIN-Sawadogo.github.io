@@ -6,3 +6,4 @@ dist/
 .termes-interdits.txt
 __pycache__/
 .pytest_cache/
+.lighthouseci/
