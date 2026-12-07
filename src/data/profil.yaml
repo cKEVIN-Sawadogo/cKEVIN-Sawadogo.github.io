@@ -30,7 +30,7 @@ chiffres:
     libelle: { fr: demandes de fusion intégrées, en: pull requests merged }
     preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/pulls?q=is%3Apr+is%3Amerged
   - valeur: "118"
-    libelle: { fr: tests automatisés, Linux et Windows, en: automated tests on Linux and Windows }
+    libelle: { fr: "tests automatisés, Linux et Windows", en: "automated tests on Linux and Windows" }
     preuve: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml
   - valeur: "1"
     libelle: { fr: application SaaS en production, en: SaaS application in production }

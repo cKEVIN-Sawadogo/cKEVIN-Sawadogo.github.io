@@ -42,3 +42,37 @@ def test_page_experience_liste_les_entrees_publiques(page, site_url, profil):
         postes = page.locator("[data-experience] h2").all_inner_texts()
         attendus = [e["poste"][lang] for e in sorted(publiques, key=lambda e: e["debut"], reverse=True)]
         assert postes == attendus, chemin
+
+
+def _textes_bilingues(noeud, chemin="profil"):
+    """Parcourt profil.yaml et renvoie chaque objet qui contient une clé fr ou en."""
+    if isinstance(noeud, dict):
+        if "fr" in noeud or "en" in noeud:
+            yield chemin, noeud
+        else:
+            for cle, valeur in noeud.items():
+                yield from _textes_bilingues(valeur, f"{chemin}.{cle}")
+    elif isinstance(noeud, list):
+        for i, valeur in enumerate(noeud):
+            yield from _textes_bilingues(valeur, f"{chemin}[{i}]")
+
+
+def test_textes_bilingues_complets(profil):
+    # Une virgule non protégée dans « { fr: a, b, en: c } » crée des clés parasites.
+    for chemin, texte in _textes_bilingues(profil):
+        assert set(texte) == {"fr", "en"}, chemin
+        if chemin.endswith(".ordre"):  # ordre d'affichage par langue : des nombres
+            assert all(isinstance(v, int) for v in texte.values()), chemin
+        else:
+            assert all(isinstance(v, str) and v.strip() for v in texte.values()), chemin
+
+
+def test_donnees_structurees_person(page, site_url, profil):
+    import json
+    for chemin in ("/", "/en/"):
+        page.goto(site_url + chemin)
+        blocs = page.locator('script[type="application/ld+json"]').all_inner_texts()
+        personnes = [d for d in map(json.loads, blocs) if d.get("@type") == "Person"]
+        assert len(personnes) == 1, chemin
+        assert personnes[0]["name"] == profil["nom"]
+        assert profil["github"] in personnes[0]["sameAs"]
