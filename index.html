@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christian Kevin Sawadogo · Portfolio en génie informatique</title>
+  <meta name="description" content="Portfolio de Christian Kevin Sawadogo, étudiant en génie informatique à l'UQAC : gestion de projet, architecture logicielle, développement et qualité.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="conteneur">
+    <a class="marque" href="#">Christian Kevin Sawadogo</a>
+    <ul>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="entete">
+  <div class="conteneur">
+    <p class="surtitre">Génie informatique · UQAC · Saguenay, QC</p>
+    <h1>Christian Kevin Sawadogo</h1>
+    <p class="intro">Étudiant au baccalauréat en génie informatique. Je dirige des projets logiciels en équipe, je conçois leur architecture et je livre du code testé. Je cherche un <strong>stage en génie informatique</strong>, puis un premier emploi à la fin de mon baccalauréat.</p>
+    <div class="boutons">
+      <a class="bouton" href="mailto:christiansawadogo@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Me contacter
+      </a>
+      <a class="bouton secondaire" href="https://github.com/cKEVIN-Sawadogo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.240-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.410-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        Mon GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="conteneur">
+  <div class="chiffres">
+    <div class="chiffre"><strong>8</strong><span>personnes coordonnées comme chargé de projet</span></div>
+    <div class="chiffre"><strong>1 080 h</strong><span>de mandat planifiées et suivies</span></div>
+    <div class="chiffre"><strong>33</strong><span>demandes de fusion intégrées</span></div>
+    <div class="chiffre"><strong>118</strong><span>tests automatisés, Linux et Windows</span></div>
+    <div class="chiffre"><strong>1</strong><span>application SaaS en production</span></div>
+  </div>
+</div>
+
+<section id="competences">
+  <div class="conteneur">
+    <h2>Ce que je sais faire, avec les preuves</h2>
+    <p class="sous-titre">Chaque compétence renvoie à des documents et à du code réels, dans mes dépôts publics.</p>
+
+    <div class="grille-2">
+      <div class="carte">
+        <h3><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg></span>Gestion de projet</h3>
+        <p>Chargé de projet d'une équipe de 8 pour un mandat de 1 080 heures. Plan de projet, jalons J0 à J5, sprints, matrice RACI, suivi des heures et de la valeur acquise, gel des fonctionnalités.</p>
+        <ul class="preuves">
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Plan-de-projet_IMP2.pdf">Plan de projet IMP2 (PDF)</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Ingenierie_preleminaire/Figure5-2_Courbe-en-S.png">Courbe en S : valeur planifiée, coût réel, valeur acquise</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/milestones">Jalons et sprints dans GitHub</a></li>
+        </ul>
+      </div>
+
+      <div class="carte">
+        <h3><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span>Architecture logicielle</h3>
+        <p>Spécification des exigences, découpage en sous-systèmes, contrat de données, décisions d'architecture argumentées (options, critères, limites) et diagrammes écrits en PlantUML.</p>
+        <ul class="preuves">
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Ingenierie_detaillee/Decisions-architecture.md">Décisions d'architecture du jumeau numérique</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/Projet-de-conception/tree/main/docs/diagrammes">Diagrammes de contexte, composants, séquence et déploiement</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/convivio/tree/main/docs">Registres de décisions (ADR) de Convivio</a></li>
+        </ul>
+      </div>
+
+      <div class="carte">
+        <h3><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>Développement logiciel</h3>
+        <p>Python 3.13, Flask, React, PostgreSQL et Docker. Une application SaaS multi-locataire en production, l'orchestrateur d'un jumeau numérique et un système d'acquisition vidéo.</p>
+        <ul class="preuves">
+          <li><a href="https://github.com/cKEVIN-Sawadogo/convivio">Convivio : SaaS de gestion d'événements</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/logiciel/jumeau/orchestrateur.py">Orchestrateur du jumeau numérique</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/Projet-de-conception/tree/main/videosurveillance">Acquisition et traitement vidéo</a></li>
+        </ul>
+      </div>
+
+      <div class="carte">
+        <h3><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>Qualité professionnelle</h3>
+        <p>Intégration continue sous Linux et Windows, tests automatisés, analyse statique, révision croisée de chaque livrable avec une liste de vérification, version gelée et résultats de référence reproductibles.</p>
+        <ul class="preuves">
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/.github/workflows/tests.yml">Intégration continue : tests sous Linux et Windows</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/main/Ingenierie_detaillee/Gel-J3.md">Gel des fonctionnalités et résultats de référence</a></li>
+          <li><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/issues?q=is%3Aissue%20label%3Ar%C3%A9vision">Révisions croisées entre coéquipiers</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="conteneur">
+    <h2>Projets</h2>
+    <p class="sous-titre">Un projet d'équipe en ingénierie, un projet personnel en production et un projet d'architecture logicielle.</p>
+
+    <div class="grille-3">
+      <div class="carte projet">
+        <div class="etiquette">Étude de cas · 6GEN135</div>
+        <h3>Jumeau numérique de surveillance</h3>
+        <p>Outil d'aide à la décision pour une boucle thermohydraulique simulée. J'étais chargé de projet d'une équipe de 8 et responsable de l'orchestrateur et de l'intégration.</p>
+        <div class="pastilles"><span class="pastille">Python</span><span class="pastille">Plotly Dash</span><span class="pastille">SQLite</span><span class="pastille">PlantUML</span></div>
+        <div class="liens-projet"><a href="imp2.html">Lire l'étude de cas</a><a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026">Code</a></div>
+      </div>
+
+      <div class="carte projet">
+        <div class="etiquette">Projet personnel</div>
+        <h3>Convivio</h3>
+        <p>Plateforme SaaS multi-locataire de gestion d'événements : invitations avec code QR signé, RSVP, plan de table, paiements et pointage à l'entrée. En production.</p>
+        <div class="pastilles"><span class="pastille">Flask</span><span class="pastille">React</span><span class="pastille">PostgreSQL</span><span class="pastille">Docker</span></div>
+        <div class="liens-projet"><a href="https://conviviotech.com">Voir le site</a><a href="https://github.com/cKEVIN-Sawadogo/convivio">Code</a></div>
+      </div>
+
+      <div class="carte projet">
+        <div class="etiquette">6GEI311 · Architecture</div>
+        <h3>Système de vidéosurveillance</h3>
+        <p>Acquisition des images d'une caméra réseau, traitement et alertes par courriel et SMS. Démarche complète, des exigences aux composantes, puis au code. Réalisé en binôme.</p>
+        <div class="pastilles"><span class="pastille">Python 3.13</span><span class="pastille">pytest</span><span class="pastille">ruff</span><span class="pastille">GitHub Actions</span></div>
+        <div class="liens-projet"><a href="https://github.com/cKEVIN-Sawadogo/Projet-de-conception">Code et documents</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="conteneur">
+    <h2>Parcours</h2>
+    <p class="sous-titre">Baccalauréat en génie informatique, Université du Québec à Chicoutimi (en cours). Les cours où j'ai produit le travail présenté ici :</p>
+    <table>
+      <thead><tr><th>Cours</th><th>Intitulé</th><th>Ce que j'y ai fait</th></tr></thead>
+      <tbody>
+        <tr><td class="code">6GEN135</td><td>Ingénierie : méthodes et pratique 2</td><td>Chargé de projet du jumeau numérique : planification, suivi budgétaire, intégration du logiciel, gel des fonctionnalités et campagne d'essais.</td></tr>
+        <tr><td class="code">6GEI505</td><td>Méthodes de gestion de projets informatiques</td><td>Projet d'un système de gestion des incidents et anomalies pour Hydro-Québec (cas de cours) : 4 lots et 16 récits utilisateurs.</td></tr>
+        <tr><td class="code">6GEI311</td><td>Architecture des logiciels</td><td>Système de vidéosurveillance : spécification des exigences, détermination des composantes, diagrammes et réalisation en Python.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="pied" id="contact">
+  <div class="conteneur">
+    <h2>Discutons d'un stage</h2>
+    <p>Je suis disponible pour un stage en génie informatique et ouvert à en discuter dès maintenant. Écrivez-moi, je réponds rapidement.</p>
+    <div class="boutons">
+      <a class="bouton" href="mailto:christiansawadogo@gmail.com">christiansawadogo@gmail.com</a>
+      <a class="bouton secondaire" href="https://github.com/cKEVIN-Sawadogo">github.com/cKEVIN-Sawadogo</a>
+    </div>
+    <small>Saguenay, Québec, Canada</small>
+  </div>
+</footer>
+
+</body>
+</html>
