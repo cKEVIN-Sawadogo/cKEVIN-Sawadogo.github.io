@@ -27,4 +27,20 @@ const projets = defineCollection({
   }),
 });
 
-export const collections = { projets };
+const cours = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/cours" }),
+  schema: z.object({
+    lang: z.enum(["fr", "en"]),
+    sigle: z.string().regex(/^[0-9][A-Z]{3}[0-9]{3}$/),
+    titre: z.string(),
+    session: z.enum(["A24", "H25", "A25", "H26", "E26", "A26", "H27"]),
+    theme: z.enum(["logiciel", "systemes", "electronique", "mathematiques", "gestion", "societe"]),
+    fait: z.string(),
+    retiens: z.string(),
+    applique: z.string(),
+    projetLie: z.string().optional(),
+    valide: z.boolean(),
+  }),
+});
+
+export const collections = { projets, cours };

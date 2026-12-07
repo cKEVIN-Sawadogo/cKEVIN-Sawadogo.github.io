@@ -139,3 +139,12 @@ main a, td, li, p { overflow-wrap: anywhere; }
 .experience { margin: 20px 0; }
 .experience h2 { font-size: 22px; margin: 0 0 4px; }
 .experience .etiquette { color: var(--accent); font-weight: 600; font-size: 14px; }
+.frise { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.frise li { background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; padding: 8px 12px; }
+.frise span { color: var(--doux); font-size: 14px; }
+.liste-cours { list-style: none; padding: 0; }
+.fiche-cours { border-bottom: 1px solid var(--ligne); padding: 10px 0; }
+.fiche-cours h3 { margin: 0; font-size: 17px; }
+.fiche-cours .code { color: var(--accent); margin-right: 6px; }
+.fiche-cours dt { font-weight: 600; color: var(--encre); margin-top: 6px; }
+.fiche-cours dd { margin: 2px 0 0; }
