@@ -18,7 +18,7 @@ const cours = (await getCollection("cours", (c) => c.data.lang === lang)).map((c
 const projets = new Set((await getCollection("projets", (x) => x.data.lang === lang)).map((x) => x.data.cle));
 const valides = cours.filter((c) => c.valide);
 const terrain = valides.filter((c) => c.projetLie && projets.has(c.projetLie));
-const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-CA", { month: "long", year: "numeric" });
+const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-CA", { month: "long", year: "numeric", timeZone: "UTC" });
 ---
 <section class="entete">
   <div class="conteneur">

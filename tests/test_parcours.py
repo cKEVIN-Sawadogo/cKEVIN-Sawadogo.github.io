@@ -43,3 +43,10 @@ def test_liens_applique_menent_a_un_projet(page, site_url):
         page.goto(site_url + chemin)
         for href in page.locator("[data-projet-lie] a").evaluate_all("els => els.map(e => e.getAttribute('href'))"):
             assert page.request.get(site_url + href).status == 200, href
+
+
+def test_fin_prevue_affichee_au_bon_mois(page, site_url, profil):
+    # finPrevue "2028-04" : le fuseau horaire ne doit pas faire reculer d'un mois.
+    for chemin, attendu in (("/parcours/", "avril 2028"), ("/en/education/", "April 2028")):
+        page.goto(site_url + chemin)
+        assert attendu in page.locator("main").inner_text(), chemin

@@ -23,11 +23,13 @@ def test_imp2_redirige(page, site_url):
     page.wait_for_url("**/projets/jumeau-numerique/")
 
 
-def test_gabarit_etude_de_cas(page, site_url):
-    page.goto(site_url + "/projets/jumeau-numerique/")
-    assert page.locator("main h2").all_inner_texts() == SECTIONS_FR
-    page.goto(site_url + "/en/projects/jumeau-numerique/")
-    assert page.locator("main h2").all_inner_texts() == SECTIONS_EN
+def test_gabarit_etude_de_cas(page, site_url, urls_du_plan):
+    etudes = [u for u in urls_du_plan if u.startswith(("/projets/", "/en/projects/"))]
+    assert len(etudes) >= 2
+    for chemin in etudes:
+        page.goto(site_url + chemin)
+        attendu = SECTIONS_EN if chemin.startswith("/en/") else SECTIONS_FR
+        assert page.locator("main h2").all_inner_texts() == attendu, chemin
 
 
 def test_accueil_liste_les_projets(page, site_url):
