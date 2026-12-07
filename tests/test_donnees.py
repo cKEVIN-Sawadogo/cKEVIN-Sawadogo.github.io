@@ -24,3 +24,21 @@ def test_competences_ont_trois_preuves(page, site_url, profil):
     assert len(cartes) == len(profil["competences"]) >= 4
     for carte in cartes:
         assert carte.locator("a[href^='https://']").count() >= 3
+
+
+def test_experience_cv_seulement_absente_du_site(page, site_url, urls_du_plan, profil):
+    caches = [e["organisation"] for e in profil["experiences"] if e["visibilite"] == "cv"]
+    assert caches
+    for chemin in urls_du_plan:
+        html = page.request.get(site_url + chemin).text()
+        for org in caches:
+            assert org not in html, (org, chemin)
+
+
+def test_page_experience_liste_les_entrees_publiques(page, site_url, profil):
+    publiques = [e for e in profil["experiences"] if e["visibilite"] == "public"]
+    for chemin, lang in (("/experience/", "fr"), ("/en/experience/", "en")):
+        page.goto(site_url + chemin)
+        postes = page.locator("[data-experience] h2").all_inner_texts()
+        attendus = [e["poste"][lang] for e in sorted(publiques, key=lambda e: e["debut"], reverse=True)]
+        assert postes == attendus, chemin

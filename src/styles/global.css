@@ -136,3 +136,6 @@ main a, td, li, p { overflow-wrap: anywhere; }
 .en-bref div { background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; padding: 12px 14px; }
 .en-bref dt { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
 .en-bref dd { margin: 4px 0 0; color: var(--encre); }
+.experience { margin: 20px 0; }
+.experience h2 { font-size: 22px; margin: 0 0 4px; }
+.experience .etiquette { color: var(--accent); font-weight: 600; font-size: 14px; }

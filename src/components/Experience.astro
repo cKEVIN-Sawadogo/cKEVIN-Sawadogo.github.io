@@ -1,0 +1,28 @@
+---
+import { getProfil } from "../lib/profil";
+import type { Langue } from "../i18n";
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const experiences = getProfil()
+  .experiences.filter((e) => e.visibilite === "public")
+  .sort((a, b) => b.debut.localeCompare(a.debut));
+---
+<section class="entete">
+  <div class="conteneur">
+    <p class="surtitre">{fr ? "Stage, recherche, enseignement" : "Internship, research, teaching"}</p>
+    <h1>{fr ? "Expérience" : "Experience"}</h1>
+    <p class="intro">{fr
+      ? "Ce que j'ai fait en dehors des cours : un stage où j'ai livré un logiciel en production, de la recherche sur de grands volumes de données, et de l'aide pédagogique en mathématiques."
+      : "What I did outside of class: an internship where I shipped software to production, research on large volumes of data, and mathematics teaching support."}</p>
+  </div>
+</section>
+<div class="conteneur article">
+  {experiences.map((e) => (
+    <article class="carte experience" data-experience>
+      <h2>{e.poste[lang]}</h2>
+      <p class="etiquette">{e.organisation} · {e.periode[lang]}</p>
+      <p>{e.description[lang]}</p>
+    </article>
+  ))}
+</div>
