@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && python scripts/cv.py",
     "check": "astro check",
     "preview": "astro preview"
   },

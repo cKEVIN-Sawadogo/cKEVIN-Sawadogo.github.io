@@ -149,3 +149,38 @@ experiences:
     description:
       fr: "Réception, rangement et préparation de la marchandise, en parallèle des études."
       en: "Receiving, storing and preparing merchandise while studying."
+
+# Contenu propre au CV (le site a ses études de cas).
+cv:
+  titre:
+    fr: Étudiant en génie informatique, stage d'été 2027
+    en: Computer Engineering Student, Summer 2027 Internship
+  projets:
+    - titre: { fr: Portail TI d'Ashini Consultants, en: Ashini Consultants IT portal }
+      contexte: { fr: "Stage, été 2026", en: "Internship, Summer 2026" }
+      resume:
+        fr: "Gestion du parc informatique et soutien technique pour tout le personnel. Laravel, MySQL, Nginx ; connexion Microsoft 365 et double authentification ; une trentaine de fichiers de tests PHPUnit dont des tests de sécurité ; en production depuis août 2026. Code écrit avec Claude Code sous ma direction."
+        en: "IT asset management and help desk for all staff. Laravel, MySQL, Nginx; Microsoft 365 sign-in and two-factor authentication; about thirty PHPUnit test files including security tests; in production since August 2026. Code written with Claude Code under my direction."
+    - titre: { fr: Jumeau numérique de surveillance, en: Monitoring digital twin }
+      contexte: { fr: "6GEN135, équipe de 8, automne 2026", en: "6GEN135, team of 8, Fall 2026" }
+      resume:
+        fr: "Chargé de projet et scrum master ; orchestrateur Python ; intégration continue Linux et Windows, 118 tests, gel des fonctionnalités."
+        en: "Project lead and scrum master; Python orchestrator; CI on Linux and Windows, 118 tests, feature freeze."
+    - titre: { fr: Convivio, en: Convivio }
+      contexte: { fr: Projet personnel, en: Personal project }
+      resume:
+        fr: "SaaS de gestion d'événements en production (Flask, React, PostgreSQL, Docker). Conçu et piloté par moi, code écrit avec Claude Code."
+        en: "Event management SaaS in production (Flask, React, PostgreSQL, Docker). Designed and directed by me, code written with Claude Code."
+    - titre: { fr: Guess Game en réseau, en: Networked Guess Game }
+      contexte: { fr: "6GEN723, équipe de 4, hiver 2026", en: "6GEN723, team of 4, Winter 2026" }
+      resume:
+        fr: "Java : lobby client-serveur chiffré en TLS, parties en pair-à-pair, threads, tests JUnit."
+        en: "Java: TLS-encrypted client-server lobby, peer-to-peer games, threads, JUnit tests."
+    - titre: { fr: Amplificateur audio Bluetooth, en: Bluetooth audio amplifier }
+      contexte: { fr: "6GEI415, binôme, hiver 2026", en: "6GEI415, pair, Winter 2026" }
+      resume:
+        fr: "Circuit imprimé 4 couches autour d'un ESP32, conçu dans Altium, fabriqué et mesuré."
+        en: "4-layer PCB around an ESP32, designed in Altium, manufactured and measured."
+  outils: [Python, pytest, Playwright, PHP/Laravel, PHPUnit, C++, Java, JavaScript, React, Flask, SQL, Git, GitHub Actions, Docker, Linux, PowerShell]
+  certifications:
+    - { fr: "Hygiène et salubrité alimentaires (MAPAQ)", en: "Food hygiene and safety (MAPAQ, Quebec)" }

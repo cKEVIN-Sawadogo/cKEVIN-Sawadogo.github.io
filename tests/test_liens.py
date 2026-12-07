@@ -12,8 +12,6 @@ def test_aucun_lien_interne_casse(page, site_url, urls_du_plan):
         page.goto(site_url + chemin)
         for href in page.locator("a[href^='/']").evaluate_all("els => els.map(e => e.getAttribute('href'))"):
             cible = href.split("#")[0]
-            if cible.startswith("/cv/"):  # CV compilés à la tâche B10, qui retire cette exception
-                continue
             if cible in vus:
                 continue
             vus.add(cible)

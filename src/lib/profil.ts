@@ -38,6 +38,12 @@ export const ProfilSchema = z.object({
       visibilite: z.enum(["public", "cv"]),
     }),
   ),
+  cv: z.object({
+    titre: Texte,
+    projets: z.array(z.object({ titre: Texte, contexte: Texte, resume: Texte })).min(1),
+    outils: z.array(z.string()).min(1),
+    certifications: z.array(Texte),
+  }),
 });
 
 export type Profil = z.infer<typeof ProfilSchema>;
