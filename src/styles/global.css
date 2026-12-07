@@ -23,7 +23,8 @@ body {
   font-size: 17px;
 }
 
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.nav a, .bouton, .marque, .fil, .frise a { text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .conteneur { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
