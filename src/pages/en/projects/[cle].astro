@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import EtudeDeCas from "../../../layouts/EtudeDeCas.astro";
+export async function getStaticPaths() {
+  const projets = await getCollection("projets", (p) => p.data.lang === "en");
+  return projets.map((entree) => ({ params: { cle: entree.data.cle }, props: { entree } }));
+}
+const { entree } = Astro.props;
+---
+<EtudeDeCas entree={entree} />

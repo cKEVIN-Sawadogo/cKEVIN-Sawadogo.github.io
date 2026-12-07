@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { lien } from "../i18n";
+interface Props { projet: CollectionEntry<"projets">["data"] }
+const { projet: p } = Astro.props;
+const href = lien(p.lang, `/projets/${p.cle}/`);
+---
+<article class="carte projet">
+  <span class="etiquette">{p.contexte}</span>
+  <h3><a href={href}>{p.titre}</a></h3>
+  <p>{p.resume}</p>
+  <div class="pastilles">{p.technologies.map((t) => <span class="pastille">{t}</span>)}</div>
+  <div class="liens-projet"><a href={href}>{p.lang === "fr" ? "Lire l'étude de cas" : "Read the case study"}</a></div>
+</article>

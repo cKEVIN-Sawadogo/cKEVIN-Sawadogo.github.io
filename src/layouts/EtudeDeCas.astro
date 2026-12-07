@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Base from "./Base.astro";
+import EnBref from "../components/EnBref.astro";
+import ListePreuves from "../components/ListePreuves.astro";
+import { lien } from "../i18n";
+interface Props { entree: CollectionEntry<"projets"> }
+const { entree } = Astro.props;
+const p = entree.data;
+const { Content } = await render(entree);
+const chemin = lien(p.lang, `/projets/${p.cle}/`);
+const fr = p.lang === "fr";
+---
+<Base lang={p.lang} titre={`${p.titre} · Christian Kevin Sawadogo`} description={p.resume} chemin={chemin}>
+  <section class="entete">
+    <div class="conteneur">
+      <a class="fil" href={lien(p.lang, "/") + "#projets"}>{fr ? "← Retour aux projets" : "← Back to projects"}</a>
+      <p class="surtitre">{fr ? "Étude de cas" : "Case study"} · {p.contexte}</p>
+      <h1>{p.titre}</h1>
+      <p class="intro">{p.resume}</p>
+    </div>
+  </section>
+  <article class="conteneur article">
+    <EnBref projet={p} />
+    {p.image && (
+      <figure><img src={p.image.src} alt={p.image.alt} loading="lazy" /><figcaption>{p.image.credit}</figcaption></figure>
+    )}
+    <Content />
+    <ListePreuves preuves={p.preuves} lang={p.lang} />
+  </article>
+</Base>

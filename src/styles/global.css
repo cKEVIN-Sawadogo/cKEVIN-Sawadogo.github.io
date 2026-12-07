@@ -130,3 +130,9 @@ figure.etroite img { max-width: 560px; margin: 0 auto; }
 .langue { font-weight: 600; border: 1px solid var(--ligne); border-radius: 6px; padding: 2px 8px; }
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 main a, td, li, p { overflow-wrap: anywhere; }
+
+/* Étude de cas : bloc En bref */
+.en-bref { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 24px; }
+.en-bref div { background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; padding: 12px 14px; }
+.en-bref dt { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.en-bref dd { margin: 4px 0 0; color: var(--encre); }
