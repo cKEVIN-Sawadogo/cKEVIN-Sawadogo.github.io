@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import EnTete from "../components/EnTete.astro";
+import PiedDePage from "../components/PiedDePage.astro";
 ---
 <!doctype html>
 <html lang="fr">
@@ -10,10 +12,23 @@ import "../styles/global.css";
     <title>Page introuvable · Page not found</title>
   </head>
   <body>
-    <main class="conteneur article" style="padding: 64px 24px;">
-      <h1>Page introuvable</h1>
-      <p>Cette adresse n'existe pas ou a changé. <a href="/">Retour à l'accueil</a>.</p>
-      <p lang="en">This page does not exist or has moved. <a href="/en/">Back to the home page</a>.</p>
+    <EnTete lang="fr" chemin="/" />
+    <main>
+      <section class="entete">
+        <div class="conteneur">
+          <p class="surtitre">Erreur 404</p>
+          <h1>Page introuvable</h1>
+          <p class="intro">Cette adresse n'existe pas ou a changé.</p>
+          <div class="boutons">
+            <a class="bouton" href="/">Retour à l'accueil</a>
+            <a class="bouton secondaire" href="/en/" lang="en">Back to the home page</a>
+          </div>
+        </div>
+      </section>
+      <div class="conteneur article">
+        <p lang="en">This page does not exist or has moved. You can start again from the <a href="/en/">English home page</a>.</p>
+      </div>
     </main>
+    <PiedDePage lang="fr" />
   </body>
 </html>

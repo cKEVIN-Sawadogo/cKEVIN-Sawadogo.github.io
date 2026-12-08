@@ -6,6 +6,7 @@ const { projet: p } = Astro.props;
 const href = lien(p.lang, `/projets/${p.cle}/`);
 ---
 <article class="carte projet">
+  <img class="vignette" src={p.vignette.src} alt={p.vignette.alt} width="800" height="450" loading="lazy" decoding="async" />
   <span class="etiquette">{p.contexte}</span>
   <h3><a href={href}>{p.titre}</a></h3>
   <p>{p.resume}</p>

@@ -10,6 +10,9 @@ contexte: "6GEI415 Méthodes de conception en électronique"
 technologies: [ESP32, MAX98357A, I2S, USB-C, Altium Designer]
 ordre: 5
 vedette: true
+vignette:
+  src: /images/vignettes/amplificateur-bluetooth.webp
+  alt: "Carte électronique verte assemblée de l'amplificateur Bluetooth, avec son module ESP32"
 image:
   src: /images/ampli-bluetooth-prototype.webp
   alt: "Carte électronique verte assemblée : module ESP32, deux amplificateurs, connecteur USB-C, boutons et bornes de haut-parleurs"

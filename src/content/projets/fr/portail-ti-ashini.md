@@ -10,6 +10,9 @@ contexte: "Stage en qualité, Ashini Consultants (6STA101)"
 technologies: [Laravel, PHP, MySQL, Nginx, Ubuntu Server, PowerShell, PHPUnit, PHPStan]
 ordre: 1
 vedette: true
+vignette:
+  src: /images/vignettes/portail-ti-ashini.webp
+  alt: "Schéma de principe du Portail TI : les employés se connectent avec Microsoft 365, un agent PowerShell remonte l'inventaire des postes, avec tests et sauvegardes"
 preuves:
   - libelle: Démonstration du portail, avec des données floutées
     surDemande: true

@@ -10,6 +10,9 @@ contexte: Personal project
 technologies: [Flask, SQLAlchemy, React, PostgreSQL, Redis, Docker, Caddy, Stripe]
 ordre: 4
 vedette: true
+vignette:
+  src: /images/vignettes/convivio.webp
+  alt: "Convivio home page: its headline over a background of lanterns"
 preuves:
   - libelle: Convivio in production
     url: https://conviviotech.com

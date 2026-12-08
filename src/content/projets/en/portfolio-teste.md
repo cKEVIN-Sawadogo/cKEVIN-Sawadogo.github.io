@@ -10,6 +10,9 @@ contexte: Personal project
 technologies: [Astro, TypeScript, Python, pytest, Playwright, axe-core, Typst, GitHub Actions, Lighthouse CI]
 ordre: 3
 vedette: true
+vignette:
+  src: /images/vignettes/portfolio-teste.webp
+  alt: "Home page of this portfolio: introduction banner and key figures with their evidence"
 preuves:
   - libelle: Site source code
     url: https://github.com/cKEVIN-Sawadogo/cKEVIN-Sawadogo.github.io
@@ -45,6 +48,7 @@ About a dozen families of checks run on every change:
 - a course entry that is not validated is never published;
 - no confidential term appears, in the pages or in the PDFs;
 - no serious accessibility violation, and no horizontal overflow on phones, even with a wide font;
+- the design system holds: colours and sizes go through variables, keyboard focus stays visible, no card is left alone on its row;
 - both résumés are generated and up to date;
 - Lighthouse scores at least 95 out of 100 in performance, accessibility, best practices and SEO.
 

@@ -26,7 +26,8 @@ Ce dépôt est lui-même une preuve : le site est construit avec Astro, son cont
 | Bilinguisme | Chaque page a sa jumelle, les `hreflang` sont réciproques, le lien de langue mène à la page équivalente, la navigation marche sans JavaScript. |
 | Liens | Aucun lien interne cassé ; l'ancienne adresse `/imp2.html` redirige ; gabarit des études de cas respecté. |
 | Données | Les chiffres affichés sont ceux de `profil.yaml` et ont chacun leur preuve ; le récit de l'accueil est complet dans les deux langues ; un seul courriel de contact sur toutes les pages ; une expérience « CV seulement » n'apparaît nulle part sur le site. |
-| Parcours | Tous les cours sont listés ; une fiche non validée n'est jamais publiée. |
+| Parcours | Tous les cours sont listés ; une fiche non validée n'est jamais publiée, une fiche validée l'est en entier. |
+| Design | Couleurs, tailles de texte et arrondis passent par les variables de `:root` ; focus clavier visible sur fond clair et sombre ; aucune carte orpheline ; chaque projet a une vignette ; en-tête compact sur téléphone ; 404 avec en-tête et pied de page. |
 | Confidentialité | Aucun terme interdit, code permanent ni adresse IP privée dans les pages et les PDF. La liste des termes vit dans un secret, jamais dans le dépôt. |
 | Accessibilité | axe-core : aucune violation grave (WCAG 2.1 AA). |
 | Affichage | Aucun débordement horizontal à 375, 768 et 1280 px, avec la police du système et avec une police large ; images avec texte alternatif et légères. |

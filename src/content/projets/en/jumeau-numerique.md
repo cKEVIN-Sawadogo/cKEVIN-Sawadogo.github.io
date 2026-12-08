@@ -10,6 +10,9 @@ contexte: "6GEN135 Engineering Methods and Practice 2 (UQAC)"
 technologies: [Python 3.13, Plotly Dash, SQLite, PlantUML, GitHub Actions]
 ordre: 2
 vedette: true
+vignette:
+  src: /images/vignettes/jumeau-numerique.webp
+  alt: "IMP2 project S-curve: planned value, actual cost and earned value up to milestones J0 to J5"
 preuves:
   - libelle: Full project repository
     url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026

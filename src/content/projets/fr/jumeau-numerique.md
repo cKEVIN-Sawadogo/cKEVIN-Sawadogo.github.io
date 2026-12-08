@@ -10,6 +10,9 @@ contexte: "6GEN135 Ingénierie : méthodes et pratique 2"
 technologies: [Python 3.13, Plotly Dash, SQLite, PlantUML, GitHub Actions]
 ordre: 2
 vedette: true
+vignette:
+  src: /images/vignettes/jumeau-numerique.webp
+  alt: "Courbe en S du projet IMP2 : valeur planifiée, coût réel et valeur acquise jusqu'aux jalons J0 à J5"
 preuves:
   - libelle: Dépôt complet du projet
     url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026

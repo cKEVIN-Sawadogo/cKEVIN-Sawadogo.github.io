@@ -10,6 +10,9 @@ contexte: Projet personnel
 technologies: [Astro, TypeScript, Python, pytest, Playwright, axe-core, Typst, GitHub Actions, Lighthouse CI]
 ordre: 3
 vedette: true
+vignette:
+  src: /images/vignettes/portfolio-teste.webp
+  alt: "Page d'accueil de ce portfolio : bandeau de présentation et chiffres clés avec leurs preuves"
 preuves:
   - libelle: Code source du site
     url: https://github.com/cKEVIN-Sawadogo/cKEVIN-Sawadogo.github.io
@@ -45,6 +48,7 @@ Une douzaine de familles de vérifications tournent à chaque modification :
 - une fiche de cours non validée n'est jamais publiée ;
 - aucun terme confidentiel n'apparaît, ni dans les pages ni dans les PDF ;
 - aucune violation grave d'accessibilité, et aucun débordement sur téléphone, même avec une police large ;
+- le système de design est respecté : couleurs et tailles passent par des variables, le focus clavier reste visible, aucune carte n'est orpheline ;
 - les deux CV sont générés et à jour ;
 - Lighthouse donne au moins 95 sur 100 en performance, accessibilité, bonnes pratiques et référencement.
 

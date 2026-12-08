@@ -24,6 +24,7 @@ const projets = defineCollection({
     ordre: z.number(),
     vedette: z.boolean(),
     image: z.object({ src: z.string(), alt: z.string().min(1), credit: z.string() }).optional(),
+    vignette: z.object({ src: z.string().startsWith("/images/"), alt: z.string().min(1) }),
   }),
 });
 

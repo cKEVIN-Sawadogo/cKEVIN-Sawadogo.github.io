@@ -10,6 +10,9 @@ contexte: "Quality internship, Ashini Consultants (6STA101)"
 technologies: [Laravel, PHP, MySQL, Nginx, Ubuntu Server, PowerShell, PHPUnit, PHPStan]
 ordre: 1
 vedette: true
+vignette:
+  src: /images/vignettes/portail-ti-ashini-en.webp
+  alt: "How the IT portal works: employees sign in with Microsoft 365, a PowerShell agent reports workstation inventory, with tests and backups"
 preuves:
   - libelle: Portal demo with blurred data
     surDemande: true

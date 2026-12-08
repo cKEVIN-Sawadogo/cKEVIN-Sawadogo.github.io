@@ -10,6 +10,9 @@ contexte: "6GEI415 Electronic Design Methods (UQAC)"
 technologies: [ESP32, MAX98357A, I2S, USB-C, Altium Designer]
 ordre: 5
 vedette: true
+vignette:
+  src: /images/vignettes/amplificateur-bluetooth.webp
+  alt: "Assembled green circuit board of the Bluetooth amplifier, with its ESP32 module"
 image:
   src: /images/ampli-bluetooth-prototype.webp
   alt: "Assembled green circuit board: ESP32 module, two amplifiers, USB-C connector, buttons and speaker terminals"
