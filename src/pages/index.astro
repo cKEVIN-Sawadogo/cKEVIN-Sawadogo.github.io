@@ -12,7 +12,7 @@ const personne = {
   "@type": "Person",
   name: profil.nom,
   email: "mailto:" + profil.courriel,
-  url: "https://ckevin-sawadogo.github.io" + (lang === "en" ? "/en/" : "/"),
+  url: "https://ckevin-sawadogo.github.io/",
   jobTitle: profil.cv.titre[lang],
   alumniOf: profil.formation[0].etablissement,
   sameAs: [profil.github, ...(profil.linkedin ? [profil.linkedin] : [])],

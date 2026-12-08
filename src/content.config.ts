@@ -3,7 +3,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const Preuve = z
-  .object({ libelle: z.string(), url: z.string().url().optional(), surDemande: z.literal(true).optional() })
+  .object({ libelle: z.string(), url: z.url().optional(), surDemande: z.literal(true).optional() })
   .refine((p) => Boolean(p.url) !== Boolean(p.surDemande), {
     message: "Une preuve est soit un lien (url), soit « sur demande » (surDemande: true), jamais les deux.",
   });

@@ -7,15 +7,15 @@ const Mois = z.string().regex(/^\d{4}-\d{2}$/);
 
 export const ProfilSchema = z.object({
   nom: z.string(),
-  courriel: z.string().email(),
-  github: z.string().url(),
-  linkedin: z.string().url().nullable(),
+  courriel: z.email(),
+  github: z.url(),
+  linkedin: z.url().nullable(),
   ville: z.string(),
   formation: z.array(
     z.object({ diplome: Texte, etablissement: z.string(), debut: Mois, finPrevue: Mois }),
   ),
   langues: z.array(z.object({ langue: Texte, niveau: Texte })),
-  chiffres: z.array(z.object({ valeur: z.string(), libelle: Texte, preuve: z.string().url() })).min(1),
+  chiffres: z.array(z.object({ valeur: z.string(), libelle: Texte, preuve: z.url() })).min(1),
   competences: z
     .array(
       z.object({
@@ -23,7 +23,7 @@ export const ProfilSchema = z.object({
         ordre: z.object({ fr: z.number(), en: z.number() }),
         titre: Texte,
         resume: Texte,
-        preuves: z.array(z.object({ libelle: Texte, url: z.string().url() })).min(3),
+        preuves: z.array(z.object({ libelle: Texte, url: z.url() })).min(3),
       }),
     )
     .min(4),
