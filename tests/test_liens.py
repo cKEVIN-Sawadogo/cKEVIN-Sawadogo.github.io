@@ -49,3 +49,16 @@ def test_role_de_christian_sur_l_amplificateur(page, site_url):
         texte = " ".join(role)
         for mot in mots:
             assert mot in texte, (chemin, mot)
+
+
+def test_etude_convivio_a_jour(page, site_url):
+    """L'étude de cas décrit le vrai dépôt : près de 700 tests, intégration continue en place, lien vers la CI."""
+    for chemin, attendu, perime in (
+        ("/projets/convivio/", "700 tests", "150 tests"),
+        ("/en/projects/convivio/", "700 automated", "150 automated"),
+    ):
+        page.goto(site_url + chemin)
+        texte = page.inner_text("main")
+        assert attendu in texte and perime not in texte, chemin
+        assert "Next step: continuous integration" not in texte and "Prochaine étape : une intégration continue" not in texte, chemin
+        assert page.locator("a[href='https://github.com/cKEVIN-Sawadogo/convivio/blob/main/.github/workflows/ci.yml']").count() >= 1, chemin
