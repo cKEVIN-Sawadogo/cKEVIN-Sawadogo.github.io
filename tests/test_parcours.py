@@ -72,3 +72,18 @@ def test_du_cours_au_terrain_nomme_les_projets(page, site_url):
         liens = page.locator("[data-projet-lie] a").all_inner_texts()
         assert len(liens) >= 3, chemin
         assert not any("-" in l and " " not in l for l in liens), (chemin, liens)
+
+
+def test_ce_que_j_ai_appris_le_plus(page, site_url, profil):
+    """Le bloc « Ce que j'ai appris le plus » ouvre la page Parcours, en entier, dans chaque langue."""
+    bloc = profil["appris"]
+    assert len(bloc["lecons"]) >= 3
+    for chemin, lang in (("/parcours/", "fr"), ("/en/education/", "en")):
+        page.goto(site_url + chemin)
+        section = page.locator("#appris")
+        texte = " ".join(section.inner_text().split())
+        assert " ".join(bloc["intro"][lang].split()) in texte, chemin
+        for lecon in bloc["lecons"]:
+            assert lecon["titre"][lang] in texte and " ".join(lecon["texte"][lang].split()) in texte, (chemin, lecon["titre"][lang])
+        # Le bloc vient avant le fil des sessions.
+        assert section.bounding_box()["y"] < page.locator(".frise").bounding_box()["y"], chemin

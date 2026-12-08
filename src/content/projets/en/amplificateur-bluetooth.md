@@ -2,8 +2,8 @@
 lang: en
 cle: amplificateur-bluetooth
 titre: Bluetooth audio amplifier on a printed circuit board
-resume: "From the schematic to a factory-made board measured on the oscilloscope: a stereo Bluetooth amplifier on a four-layer PCB, designed as a pair."
-role: Co-designer, with Jérémie Arno Soppewe Tchawou
+resume: "From the schematic to a factory-made board measured on the oscilloscope: I designed and routed this four-layer PCB for a stereo Bluetooth amplifier, then had it manufactured."
+role: "Board design and routing, JLCPCB orders; report co-written with Jérémie Arno Soppewe Tchawou"
 equipe: 2
 periode: Winter 2026
 contexte: "6GEI415 Electronic Design Methods (UQAC)"
@@ -30,7 +30,14 @@ Holding a board you drew yourself, then seeing it work, is a special kind of sat
 
 ## My role
 
-I carried this project with Jérémie Arno Soppewe Tchawou, from component selection to measurements on the manufactured board.
+We were two on this project, Jérémie Arno Soppewe Tchawou and I. I took care of the board itself, from the screen to the factory:
+
+- **the design in Altium Designer**: the schematic and the project setup;
+- **the component footprints**: the real shape and size of each part, so it lands exactly in place on the board;
+- **the routing**: drawing the copper traces that connect the components across the four layers;
+- **the orders at JLCPCB**: first the components, then the manufacturing and assembly of the board.
+
+We wrote the design report together.
 
 ## The choices that mattered
 

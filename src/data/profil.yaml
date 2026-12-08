@@ -32,6 +32,29 @@ recit:
     - "I enjoy explaining as much as building. I tutor high school students in mathematics, I ran help sessions for a differential equations course at UQAC, and I presented computer engineering to teenagers at the ZigZag 2026 workshop. As a research assistant, I prepare the data for a literature review of more than 12,000 references."
     - "My working rule fits in one sentence: a claim needs proof. Every figure on this site links to a document or to code, and the site itself only goes live if all of its tests pass. I am looking for a Summer 2027 internship where I can bring this rigour and this energy to a team."
 
+# Bloc « Ce que j'ai appris le plus », en tête de la page Parcours.
+appris:
+  intro:
+    fr: "Si je devais résumer mon baccalauréat jusqu'ici en une idée, ce serait celle-ci : un ingénieur ne livre pas seulement quelque chose qui fonctionne. Il livre la preuve que ça fonctionne, et de quoi permettre à d'autres de continuer sans lui. Quatre leçons m'ont mené là, et je les applique chaque jour."
+    en: "If I had to sum up my degree so far in one idea, it would be this: an engineer does not just deliver something that works. They deliver the proof that it works, and what others need to carry on without them. Four lessons led me there, and I apply them every day."
+  lecons:
+    - titre: { fr: Prouver plutôt qu'affirmer, en: Prove rather than claim }
+      texte:
+        fr: "Mesurer une alimentation à l'oscilloscope ou écrire un test avant le code, c'est la même démarche : une valeur attendue, une mesure, et une explication quand les deux ne concordent pas. C'est pour ça que chaque chiffre de ce site renvoie à sa preuve."
+        en: "Measuring a power rail on an oscilloscope or writing a test before the code is the same approach: an expected value, a measurement, and an explanation when the two disagree. That is why every figure on this site links to its evidence."
+    - titre: { fr: Faire relire son travail, en: Have your work reviewed }
+      texte:
+        fr: "Comme chargé de projet en IMP2, j'ai vu une règle toute simple, « personne ne valide son propre travail », faire plus pour la qualité que n'importe quel outil. Je l'applique aussi seul : mes tests et mes listes de vérification jouent le rôle du relecteur."
+        en: "As project lead in IMP2, I saw one simple rule, \"nobody approves their own work\", do more for quality than any tool. I apply it on my own too: my tests and checklists play the reviewer's role."
+    - titre: { fr: Dire les problèmes tôt, en: Raise problems early }
+      texte:
+        fr: "Un retard annoncé tôt, avec un plan de rattrapage daté, coûte moins cher qu'un retard caché. Le cours d'éthique m'a appris la même chose sous un autre angle : se taire devant un risque connu est une faute."
+        en: "A delay reported early, with a dated recovery plan, costs less than a hidden one. The ethics course taught me the same thing from another angle: staying silent about a known risk is a fault."
+    - titre: { fr: Penser à la personne qui vient après, en: Think of the person who comes next }
+      texte:
+        fr: "Le Portail TI n'était vraiment terminé qu'avec son guide et son dossier de reprise. Et en tutorat, j'ai compris qu'expliquer une notion à quelqu'un est la meilleure façon de la maîtriser soi-même."
+        en: "The IT portal was only truly finished with its user guide and takeover file. And tutoring taught me that explaining a concept to someone is the best way to master it yourself."
+
 chiffres:
   - valeur: "8"
     libelle: { fr: personnes coordonnées comme chargé de projet, en: people coordinated as project lead }
@@ -207,8 +230,8 @@ cv:
     - titre: { fr: Amplificateur audio Bluetooth, en: Bluetooth audio amplifier }
       contexte: { fr: "6GEI415, binôme, hiver 2026", en: "6GEI415, pair, Winter 2026" }
       resume:
-        fr: "Circuit imprimé 4 couches autour d'un ESP32, conçu dans Altium, fabriqué et mesuré."
-        en: "4-layer PCB around an ESP32, designed in Altium, manufactured and measured."
+        fr: "Conception et routage dans Altium d'un circuit imprimé 4 couches autour d'un ESP32 ; commande des composants et de la fabrication chez JLCPCB ; carte mesurée."
+        en: "Designed and routed a 4-layer PCB around an ESP32 in Altium; ordered the components and manufacturing from JLCPCB; measured the board."
   outils: [Python, pytest, Playwright, PHP/Laravel, PHPUnit, C++, Java, JavaScript, React, Flask, SQL, Git, GitHub Actions, Docker, Linux, PowerShell]
   certifications:
     - { fr: "Hygiène et salubrité alimentaires (MAPAQ)", en: "Food hygiene and safety (MAPAQ, Quebec)" }
