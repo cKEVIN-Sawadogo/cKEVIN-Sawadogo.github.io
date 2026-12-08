@@ -10,7 +10,7 @@ Ce dépôt est lui-même une preuve : le site est construit avec Astro, son cont
 
 | Élément | Rôle |
 | --- | --- |
-| `src/data/profil.yaml` | Source unique des faits : chiffres clés, compétences et leurs preuves, expériences, formation. Le site **et** le CV la lisent. |
+| `src/data/profil.yaml` | Source unique des faits : récit de l'accueil, chiffres clés, compétences et leurs preuves, expériences (version racontée pour le site, version courte pour le CV), formation, courriel. Le site **et** le CV la lisent. |
 | `src/content/projets/{fr,en}/` | Études de cas, une par projet et par langue, validées par un schéma. |
 | `src/content/cours/{fr,en}/` | Une fiche par cours du baccalauréat. Une fiche n'est publiée qu'une fois validée (`valide: true`). |
 | `src/i18n/` | Libellés d'interface et correspondance des pages entre les deux langues. |
@@ -25,13 +25,13 @@ Ce dépôt est lui-même une preuve : le site est construit avec Astro, son cont
 | Fumée | Chaque page répond, a un titre, la bonne langue et un seul `h1` ; adresses en ASCII. |
 | Bilinguisme | Chaque page a sa jumelle, les `hreflang` sont réciproques, le lien de langue mène à la page équivalente, la navigation marche sans JavaScript. |
 | Liens | Aucun lien interne cassé ; l'ancienne adresse `/imp2.html` redirige ; gabarit des études de cas respecté. |
-| Données | Les chiffres affichés sont ceux de `profil.yaml` et ont chacun leur preuve ; une expérience « CV seulement » n'apparaît nulle part sur le site. |
+| Données | Les chiffres affichés sont ceux de `profil.yaml` et ont chacun leur preuve ; le récit de l'accueil est complet dans les deux langues ; un seul courriel de contact sur toutes les pages ; une expérience « CV seulement » n'apparaît nulle part sur le site. |
 | Parcours | Tous les cours sont listés ; une fiche non validée n'est jamais publiée. |
 | Confidentialité | Aucun terme interdit, code permanent ni adresse IP privée dans les pages et les PDF. La liste des termes vit dans un secret, jamais dans le dépôt. |
 | Accessibilité | axe-core : aucune violation grave (WCAG 2.1 AA). |
-| Affichage | Aucun débordement horizontal à 375, 768 et 1280 px ; images avec texte alternatif et légères. |
-| CV | Les deux PDF existent, tiennent en une ou deux pages et contiennent toutes les expériences. |
-| Lighthouse | Au moins 0,95 en performance, accessibilité, bonnes pratiques et SEO. |
+| Affichage | Aucun débordement horizontal à 375, 768 et 1280 px, avec la police du système et avec une police large ; images avec texte alternatif et légères. |
+| CV | Les deux PDF existent, tiennent en une ou deux pages, contiennent toutes les expériences et en impriment la version courte. |
+| Lighthouse | Au moins 95 sur 100 en performance, accessibilité, bonnes pratiques et SEO. |
 
 ## Lancer le site et les tests en local
 
@@ -53,6 +53,10 @@ Le test de confidentialité a besoin de la liste des termes interdits : variable
 ## Comment ce site est fait
 
 J'ai conçu le site, son architecture et sa stratégie de test, et je pilote le développement. Le code est écrit avec Claude Code sous ma direction. Je fais les revues, les tests et le déploiement.
+
+## Contact
+
+christiankevinsawadogo@gmail.com
 
 ## In English
 
