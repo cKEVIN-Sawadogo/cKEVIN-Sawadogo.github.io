@@ -27,7 +27,7 @@
 == #if fr [Expérience] else [Experience]
 #for e in p.experiences.sorted(key: e => e.debut).rev() [
   *#tr(e.poste)*, #e.organisation #h(1fr) #tr(e.periode) \
-  #text(size: 9.5pt)[#tr(e.description)]
+  #text(size: 9.5pt)[#tr(e.cv)]
   #v(0.25em)
 ]
 

@@ -2,7 +2,7 @@
 lang: en
 cle: jumeau-numerique
 titre: Monitoring digital twin of a thermal-hydraulic loop
-resume: "A fully simulated decision-support tool that detects drifts and anomalies in a cooling loop and keeps a tamper-evident record. It advises the operator; it controls no equipment."
+resume: "I led a team of eight for a full semester to deliver a decision-support tool: it detects drifts and anomalies in a simulated cooling loop and keeps a tamper-proof record of every alert."
 role: Project lead, scrum master and integrator
 equipe: 8
 periode: Fall 2026
@@ -10,6 +10,9 @@ contexte: "6GEN135 Engineering Methods and Practice 2 (UQAC)"
 technologies: [Python 3.13, Plotly Dash, SQLite, PlantUML, GitHub Actions]
 ordre: 2
 vedette: true
+vignette:
+  src: /images/vignettes/jumeau-numerique.webp
+  alt: "IMP2 project S-curve: planned value, actual cost and earned value up to milestones J0 to J5"
 preuves:
   - libelle: Full project repository
     url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026
@@ -23,46 +26,46 @@ preuves:
     url: https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/milestones
 ---
 
-## Context and problem
+## The story
 
-The course requires running a real engineering mandate, from the service offer to the final report, under budget, public health and safety, CSA standards and Quebec's Engineers Act constraints. The fictional scenario: Hydro-Québec considers restarting the Gentilly-2 power plant and wants a monitoring prototype for its thermal-hydraulic loop.
+This course put us in the shoes of a real engineering firm: one mandate, from the service proposal to the final report, with a budget, CSA standards, public safety and Quebec's Engineers Act to respect. The scenario is fictional, but the stakes are real: Hydro-Québec is considering restarting the Gentilly-2 nuclear plant and asks for a prototype to monitor its thermal-hydraulic loop, the circuit that cools the reactor.
 
-The prototype simulates the loop, degrades measurements the way real sensors would, computes the expected behaviour with a second model, then classifies the system state as normal, drift, anomaly or uncertain.
+Our prototype simulates that loop, degrades the readings the way real sensors would, computes in parallel what the system should be doing, then compares the two. Every second, it returns one of four verdicts: normal, drift, anomaly or uncertain. It advises the operator; it never controls any equipment.
 
 ## My role
 
-I planned and tracked the mandate, ran the team and its reviews, and wrote the orchestrator that runs the six subsystems together. The subsystems themselves were built by my teammates.
+I was project lead, scrum master and integrator. In practice, I kept a team of eight on course for the whole semester: planning, tracking, running reviews, and writing the orchestrator, the conductor that runs the six subsystems together. The subsystems themselves were built by my teammates.
 
-### A hybrid management framework
+To keep eight people aligned, I combined two ways of working:
 
-- **Agile with Lean practices**: sprints, a GitHub Projects board, continuous improvement (Kaizen) and Lean stand-ups in lab sessions.
-- **Waterfall milestones inspired by PRINCE2** for contractual deliverables: project plan (J0), requirements (J1), preliminary design (J2), development and freeze (J3), testing and verification (J4), report and presentation (J5).
-- **Measured tracking**: 135 hours per member at a team rate of $50/h. I wrote the resource estimate, the schedule and the version control strategy; progress is measured with earned value.
+- **Short sprints** with a GitHub Projects board and a continuous improvement moment in every lab session, to move fast and adjust often.
+- **Six firm milestones** for the client deliverables, from the project plan (J0) to the report and presentation (J5), inspired by PRINCE2.
+- **Numbers rather than impressions**: 135 hours per member, valued at $50/h. I wrote the resource estimate, the schedule and the version control strategy, and I tracked progress with earned value, comparing the work actually done with what was planned and what it cost.
 
-<figure><img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_preleminaire/Figure5-2_Courbe-en-S.png" alt="Project S-curve: planned value, actual cost and earned value from August 31 to December 21" loading="lazy"><figcaption>S-curve on November 13: planned value, actual cost and earned value, with milestones J0 to J5 (labels in French).</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_preleminaire/Figure5-2_Courbe-en-S.png" alt="Project S-curve: planned value, actual cost and earned value from August 31 to December 21" loading="lazy"><figcaption>S-curve as of November 13: planned value, actual cost and earned value, with milestones J0 to J5.</figcaption></figure>
 
-## Decisions
+## The choices that mattered
 
-The prototype is split into six subsystems that communicate only through a data contract. An orchestrator runs them at a fixed rate of once per second. Three decisions, made as a team on November 19; I implemented the first one in the orchestrator and the shared cache.
+The prototype is split into six subsystems that only talk through a shared data contract. The orchestrator runs them once per second. On November 19, the team made three architecture decisions; I implemented the first one in the orchestrator and the shared cache.
 
-1. **Log first, display second.** The interface reads a cache filled only after the log write. The operator never sees anything that is not already recorded.
-2. **The sealer in a separate process.** The log is chained with SHA-256 and sealed with an Ed25519 signature every 60 cycles. Only a separate process holds the private key.
-3. **Reproducible tests.** Exact library versions and a header at the top of every log (versions, Git commit, seed, scenario fingerprint).
+1. **Write first, display second.** The operator's screen only reads data already written to the log. It can never show something that leaves no trace.
+2. **Protect the log.** Each entry is linked to the previous one by a SHA-256 hash, and the whole is signed (Ed25519) every 60 cycles by a separate process, the only one holding the key. Changing a line after the fact would show immediately.
+3. **Make every run replayable.** Exact library versions, and a header at the start of each log: versions, Git commit, random seed and scenario fingerprint.
 
-<figure><img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/figures/figure-2-1_composants.png" alt="Component diagram: six subsystems and the orchestrator" loading="lazy"><figcaption>Component diagram written in PlantUML (labels in French). Options, criteria and limits of each decision are documented: <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Decisions-architecture.md">architecture decisions</a>.</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/figures/figure-2-1_composants.png" alt="Component diagram: six subsystems and the orchestrator" loading="lazy"><figcaption>Component diagram, written in PlantUML. The options, criteria and limits of each decision are documented in the repository: <a href="https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Decisions-architecture.md">architecture decisions</a> (French).</figcaption></figure>
 
-## Quality
+## Making sure it works
 
-- **Nobody approves their own work.** Every deliverable has an author and a designated reviewer who checks it against a six-point checklist. [Sample review](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/issues/88).
-- **Continuous integration on two operating systems.** Every pull request runs the tests on Linux and Windows, then a full demo run. [See the workflow](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml).
-- **Feature freeze at J3.** Tagged release, 118 passing tests, frozen parameters and reference results for five scenarios. [Read the freeze note](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Gel-J3.md).
+- **Nobody approves their own work.** Every deliverable has an author and an assigned reviewer, who checks it against a six-point checklist. [A review example](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/issues/88).
+- **Tests on two operating systems for every change.** Each pull request runs the tests on Linux and Windows, then a full demo run of the prototype. [See the workflow](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/.github/workflows/tests.yml).
+- **A feature freeze at J3.** A tagged release, 118 passing tests, frozen parameters and reference results for five scenarios. [Read the freeze note](https://github.com/cKEVIN-Sawadogo/IMP-II-Automne-2026/blob/ff5864b3967525a6530b33b2f573d31eaadced9a/Ingenierie_detaillee/Gel-J3.md) (French).
 
-## Outcome
+## The outcome
 
-Milestone J3 was met on November 20. Deviations are declared in the reports rather than hidden: J2 missed and recovered before J3, the planned Docker image replaced by pinned versions and the log header, and one false alarm in the nominal scenario kept because it stays within the acceptance criterion.
+Milestone J3 was met on November 20. Not everything went perfectly, and we wrote it down in our reports instead of hiding it: J2 was missed, then recovered before J3; the planned Docker image was replaced by pinned versions and the log header; one false alarm in the normal scenario was kept because it stays within the acceptance criterion.
 
 ## What I learned
 
-A delay declared early, with a dated recovery plan, costs less than a hidden one. And one simple rule, "nobody approves their own work", did more for quality than any tool.
+A delay reported early, with a dated recovery plan, costs far less than a hidden one. And one simple rule, "nobody approves their own work", did more for quality than any tool.
 
-Team: Christian Kevin Sawadogo, Abdoul Raouf Kabre, Abdramane Drame, Aboubacar Sidiki Yansané, Djasra Wilson Thoroum, Ibrahima Diallo, Jérémie Arno Soppewe and Rayane Arèmou Akorede.
+Team: Christian Kevin Sawadogo, Abdoul Raouf Kabre, Abdramane Drame, Aboubacar Sidiki Yansané, Djasra Wilson Thoroum, Ibrahima Diallo, Jérémie Arno Soppewe Tchawou and Rayane Arèmou Akorede.

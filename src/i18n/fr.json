@@ -8,7 +8,7 @@
   "nav.contact": "Contact",
   "nav.autre_langue": "English",
   "nav.autre_langue_court": "EN",
-  "pied.titre": "Discutons d'un stage",
-  "pied.texte": "Je cherche un stage d'été 2027 en génie informatique. Écrivez-moi, je réponds rapidement.",
+  "pied.titre": "Parlons de votre équipe",
+  "pied.texte": "Vous cherchez un stagiaire en génie informatique pour l'été 2027 ? J'aimerais beaucoup en discuter avec vous. Écrivez-moi, je réponds rapidement.",
   "pied.mention": "Site construit avec Astro et testé automatiquement à chaque modification."
 }

@@ -24,3 +24,20 @@ def test_cv_contient_toutes_les_experiences(lang, profil):
     _, texte = _texte(lang)
     for e in profil["experiences"]:
         assert e["organisation"].split(",")[0] in texte, e["cle"]
+
+
+def _debut(texte, n=6):
+    return " ".join(texte.split()[:n])
+
+
+@pytest.mark.parametrize("lang", ["fr", "en"])
+def test_cv_garde_la_version_courte_des_experiences(lang, profil):
+    """Le site raconte, le CV résume : chaque expérience a une version courte, et c'est elle qu'imprime le CV."""
+    _, texte = _texte(lang)
+    texte = " ".join(texte.split())
+    for e in profil["experiences"]:
+        assert "cv" in e, e["cle"]
+        assert len(e["cv"][lang]) <= 320, e["cle"]
+        assert _debut(e["cv"][lang]) in texte, e["cle"]
+        if e["cv"][lang] != e["description"][lang]:
+            assert _debut(e["description"][lang]) not in texte, e["cle"]
