@@ -50,3 +50,25 @@ def test_fin_prevue_affichee_au_bon_mois(page, site_url, profil):
     for chemin, attendu in (("/parcours/", "avril 2028"), ("/en/education/", "April 2028")):
         page.goto(site_url + chemin)
         assert attendu in page.locator("main").inner_text(), chemin
+
+
+def test_fiche_validee_publiee_en_entier(page, site_url):
+    """Une fiche validée affiche ses trois volets ; Christian a validé les 26 fiches le 8 décembre 2026."""
+    for chemin, lang in (("/parcours/", "fr"), ("/en/education/", "en")):
+        fiches = _fiches(lang)
+        assert all(f["valide"] for f in fiches.values()), lang
+        page.goto(site_url + chemin)
+        for sigle, f in fiches.items():
+            bloc = page.locator(f"[data-cours='{sigle}']")
+            texte = bloc.inner_text()
+            for champ in ("fait", "retiens", "applique"):
+                assert f[champ] in texte, (chemin, sigle, champ)
+
+
+def test_du_cours_au_terrain_nomme_les_projets(page, site_url):
+    """Le tableau « Du cours au terrain » montre le titre du projet, pas son identifiant technique."""
+    for chemin in ("/parcours/", "/en/education/"):
+        page.goto(site_url + chemin)
+        liens = page.locator("[data-projet-lie] a").all_inner_texts()
+        assert len(liens) >= 3, chemin
+        assert not any("-" in l and " " not in l for l in liens), (chemin, liens)

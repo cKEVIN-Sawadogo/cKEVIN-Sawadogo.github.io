@@ -15,7 +15,8 @@ const nomSession: Record<string, { fr: string; en: string }> = {
   H27: { fr: "Hiver 2027", en: "Winter 2027" },
 };
 const cours = (await getCollection("cours", (c) => c.data.lang === lang)).map((c) => c.data);
-const projets = new Set((await getCollection("projets", (x) => x.data.lang === lang)).map((x) => x.data.cle));
+const titresProjets = new Map((await getCollection("projets", (x) => x.data.lang === lang)).map((x) => [x.data.cle, x.data.titre]));
+const projets = new Set(titresProjets.keys());
 const valides = cours.filter((c) => c.valide);
 const terrain = valides.filter((c) => c.projetLie && projets.has(c.projetLie));
 const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-CA", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -63,7 +64,7 @@ const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-
         <thead><tr><th>{fr ? "Cours" : "Course"}</th><th>{fr ? "Ce que j'en retiens" : "Takeaway"}</th><th>{fr ? "Projet" : "Project"}</th></tr></thead>
         <tbody>
           {terrain.map((c) => (
-            <tr><td class="code">{c.sigle}</td><td>{c.retiens}</td><td data-projet-lie><a href={lien(lang, `/projets/${c.projetLie}/`)}>{c.projetLie}</a></td></tr>
+            <tr><td class="code">{c.sigle}</td><td>{c.retiens}</td><td data-projet-lie><a href={lien(lang, `/projets/${c.projetLie}/`)}>{titresProjets.get(c.projetLie!)}</a></td></tr>
           ))}
         </tbody>
       </table>
