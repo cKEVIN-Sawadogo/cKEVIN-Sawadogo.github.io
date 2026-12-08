@@ -16,12 +16,16 @@
 #align(center)[
   #text(size: 20pt, weight: "bold")[#p.nom] \
   #tr(p.cv.titre) \
-  #p.courriel · #p.github.replace("https://", "") · ckevin-sawadogo.github.io · #p.ville
+  #p.courriel · #p.ville \
+  #p.linkedin.replace("https://www.", "").trim("/", at: end) · #p.github.replace("https://", "") · ckevin-sawadogo.github.io
 ]
 
 == #if fr [Formation] else [Education]
 #for f in p.formation [
   *#tr(f.diplome)*, #f.etablissement #h(1fr) #f.debut.slice(0, 4) – #if fr [fin prévue] else [expected] #f.finPrevue.slice(0, 4) \
+]
+#for f in p.formationAnterieure [
+  #tr(f.diplome), #f.etablissement #h(1fr) #f.debut.slice(0, 4) – #f.fin.slice(0, 4) \
 ]
 
 == #if fr [Expérience] else [Experience]

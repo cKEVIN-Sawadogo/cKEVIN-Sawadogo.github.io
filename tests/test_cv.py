@@ -41,3 +41,13 @@ def test_cv_garde_la_version_courte_des_experiences(lang, profil):
         assert _debut(e["cv"][lang]) in texte, e["cle"]
         if e["cv"][lang] != e["description"][lang]:
             assert _debut(e["description"][lang]) not in texte, e["cle"]
+
+
+@pytest.mark.parametrize("lang", ["fr", "en"])
+def test_cv_mentionne_linkedin_et_tout_le_parcours(lang, profil):
+    """L'en-tête du CV donne LinkedIn ; la formation va jusqu'à Ouagadougou ; les certifications incluent IBM."""
+    _, texte = _texte(lang)
+    texte = " ".join(texte.split())
+    assert "linkedin.com/in/christian-kevin-sawadogo" in texte
+    assert "Ouagadougou" in texte
+    assert "Data Fundamentals" in texte

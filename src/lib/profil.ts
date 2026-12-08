@@ -9,10 +9,13 @@ export const ProfilSchema = z.object({
   nom: z.string(),
   courriel: z.email(),
   github: z.url(),
-  linkedin: z.url().nullable(),
+  linkedin: z.url(),
   ville: z.string(),
   formation: z.array(
     z.object({ diplome: Texte, etablissement: z.string(), debut: Mois, finPrevue: Mois }),
+  ),
+  formationAnterieure: z.array(
+    z.object({ diplome: Texte, etablissement: z.string(), debut: Mois, fin: Mois }),
   ),
   langues: z.array(z.object({ langue: Texte, niveau: Texte })),
   recit: z.object({ fr: z.array(z.string().min(1)).min(3), en: z.array(z.string().min(1)).min(3) }),

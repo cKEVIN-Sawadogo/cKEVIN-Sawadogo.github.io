@@ -32,6 +32,13 @@ const cheminFr = lang === "fr" ? chemin : cheminEquivalent(chemin, "fr");
     <meta property="og:type" content="website" />
     <meta property="og:url" content={site + chemin} />
     <meta property="og:locale" content={lang === "fr" ? "fr_CA" : "en_CA"} />
+    <meta property="og:image" content={`${site}/images/partage-${lang}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={lang === "fr"
+      ? "Christian Kevin Sawadogo, étudiant en génie informatique à l'UQAC, disponible pour un stage d'été 2027"
+      : "Christian Kevin Sawadogo, computer engineering student at UQAC, available for a Summer 2027 internship"} />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
