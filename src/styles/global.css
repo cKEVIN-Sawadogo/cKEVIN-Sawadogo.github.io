@@ -186,6 +186,12 @@ figcaption { font-size: var(--taille-xs); color: var(--doux); margin-top: 10px; 
 .experience .etiquette { color: var(--accent); font-weight: 600; font-size: var(--taille-xs); }
 
 /* Parcours */
+.appris { padding-top: var(--espace-7); }
+.appris-intro { font-size: var(--taille-l); line-height: 1.7; }
+.article .lecons, .lecons { padding-left: 0; list-style: none; counter-reset: lecon; display: grid; gap: var(--espace-3); }
+.lecons li { counter-increment: lecon; position: relative; background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: var(--espace-4) var(--espace-5) var(--espace-4) 64px; margin: 0; }
+.lecons li::before { content: counter(lecon); position: absolute; left: var(--espace-5); top: var(--espace-4); width: 28px; height: 28px; border-radius: var(--rayon-pilule); background: var(--accent-clair); color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: var(--taille-xs); }
+.lecons strong { color: var(--encre); }
 .frise { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espace-2); }
 .frise li { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon-petit); padding: var(--espace-2) var(--espace-3); }
 .frise span { color: var(--doux); font-size: var(--taille-xs); }

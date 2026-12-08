@@ -30,6 +30,13 @@ const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-
   </div>
 </section>
 <div class="conteneur article">
+  <section id="appris" class="appris">
+    <h2>{fr ? "Ce que j'ai appris le plus" : "What I learned the most"}</h2>
+    <p class="appris-intro">{p.appris.intro[lang]}</p>
+    <ol class="lecons">
+      {p.appris.lecons.map((l) => <li><strong>{l.titre[lang]}.</strong> {l.texte[lang]}</li>)}
+    </ol>
+  </section>
   <h2>{fr ? "Le fil du parcours" : "Timeline"}</h2>
   <ol class="frise">
     {[...ordre].reverse().map((s) => (

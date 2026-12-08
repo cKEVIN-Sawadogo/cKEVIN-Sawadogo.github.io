@@ -35,3 +35,17 @@ def test_gabarit_etude_de_cas(page, site_url, urls_du_plan):
 def test_accueil_liste_les_projets(page, site_url):
     page.goto(site_url + "/")
     assert page.locator("#projets a[href='/projets/jumeau-numerique/']").count() >= 1
+
+
+def test_role_de_christian_sur_l_amplificateur(page, site_url):
+    """La part de chacun est dite clairement : la carte et les commandes par Christian, le rapport à deux."""
+    attendus = {
+        "/projets/amplificateur-bluetooth/": ["Altium", "routage", "JLCPCB", "ensemble"],
+        "/en/projects/amplificateur-bluetooth/": ["Altium", "routing", "JLCPCB", "together"],
+    }
+    for chemin, mots in attendus.items():
+        page.goto(site_url + chemin)
+        role = page.locator("h2:has-text('rôle'), h2:has-text('role')").first.locator("xpath=following-sibling::*[position()<=3]").all_inner_texts()
+        texte = " ".join(role)
+        for mot in mots:
+            assert mot in texte, (chemin, mot)

@@ -2,8 +2,8 @@
 lang: fr
 cle: amplificateur-bluetooth
 titre: Amplificateur audio Bluetooth sur circuit imprimé
-resume: "Du schéma jusqu'à la carte sortie d'usine et mesurée à l'oscilloscope : un amplificateur stéréo Bluetooth sur circuit imprimé à quatre couches, conçu en binôme."
-role: Co-concepteur, en binôme avec Jérémie Arno Soppewe Tchawou
+resume: "Du schéma jusqu'à la carte sortie d'usine et mesurée à l'oscilloscope : j'ai conçu et routé ce circuit imprimé à quatre couches pour un amplificateur stéréo Bluetooth, puis je l'ai fait fabriquer."
+role: "Conception et routage de la carte, commandes chez JLCPCB ; rapport coécrit avec Jérémie Arno Soppewe Tchawou"
 equipe: 2
 periode: Hiver 2026
 contexte: "6GEI415 Méthodes de conception en électronique"
@@ -30,7 +30,14 @@ Tenir dans ses mains une carte que l'on a dessinée, puis la voir fonctionner, e
 
 ## Mon rôle
 
-J'ai mené ce projet en binôme avec Jérémie Arno Soppewe Tchawou, du choix des composants jusqu'aux mesures sur la carte fabriquée.
+Nous étions deux sur ce projet, Jérémie Arno Soppewe Tchawou et moi. Je me suis occupé de la carte elle-même, de l'écran jusqu'à l'usine :
+
+- **la conception dans Altium Designer** : le schéma électronique et la configuration du projet ;
+- **les empreintes des composants** : la forme et la taille réelles de chaque pièce, pour qu'elle trouve sa place exacte sur la carte ;
+- **le routage** : le tracé des pistes de cuivre qui relient les composants sur les quatre couches ;
+- **les commandes chez JLCPCB** : d'abord les composants, puis la fabrication et l'assemblage de la carte.
+
+Le rapport de conception, nous l'avons écrit ensemble.
 
 ## Les choix qui ont compté
 
