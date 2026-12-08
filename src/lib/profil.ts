@@ -15,6 +15,7 @@ export const ProfilSchema = z.object({
     z.object({ diplome: Texte, etablissement: z.string(), debut: Mois, finPrevue: Mois }),
   ),
   langues: z.array(z.object({ langue: Texte, niveau: Texte })),
+  recit: z.object({ fr: z.array(z.string().min(1)).min(3), en: z.array(z.string().min(1)).min(3) }),
   chiffres: z.array(z.object({ valeur: z.string(), libelle: Texte, preuve: z.url() })).min(1),
   competences: z
     .array(
@@ -35,6 +36,7 @@ export const ProfilSchema = z.object({
       periode: Texte,
       debut: Mois,
       description: Texte,
+      cv: Texte,
       visibilite: z.enum(["public", "cv"]),
     }),
   ),

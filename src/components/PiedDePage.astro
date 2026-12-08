@@ -1,14 +1,16 @@
 ---
 import { t, type Langue } from "../i18n";
+import { getProfil } from "../lib/profil";
 interface Props { lang: Langue }
 const { lang } = Astro.props;
+const { courriel } = getProfil();
 ---
 <footer class="pied" id="contact">
   <div class="conteneur">
     <h2>{t(lang, "pied.titre")}</h2>
     <p>{t(lang, "pied.texte")}</p>
     <div class="boutons">
-      <a class="bouton" href="mailto:christiansawadogo@gmail.com">christiansawadogo@gmail.com</a>
+      <a class="bouton" href={"mailto:" + courriel}>{courriel}</a>
       <a class="bouton secondaire" href="https://github.com/cKEVIN-Sawadogo">github.com/cKEVIN-Sawadogo</a>
     </div>
     <small>{t(lang, "pied.mention")}</small>

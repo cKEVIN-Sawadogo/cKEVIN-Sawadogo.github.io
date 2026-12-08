@@ -1,6 +1,6 @@
 # Source unique des faits du site et du CV. Chaque texte existe en français (fr) et en anglais (en).
 nom: Christian Kevin Sawadogo
-courriel: christiansawadogo@gmail.com
+courriel: christiankevinsawadogo@gmail.com
 github: https://github.com/cKEVIN-Sawadogo
 linkedin: null
 ville: Saguenay (Québec), Canada
@@ -18,6 +18,19 @@ langues:
     niveau: { fr: Courant, en: Fluent }
   - langue: { fr: Anglais, en: English }
     niveau: { fr: Fonctionnel, en: Working proficiency }
+
+# Récit raconté sur l'accueil, un paragraphe par élément.
+recit:
+  fr:
+    - "Ce qui me fait avancer, c'est de voir une idée devenir un outil que des gens utilisent pour de vrai. Je suis entré en génie informatique à l'UQAC en août 2024 avec cette envie, et chaque projet depuis m'a donné une occasion de la mettre à l'épreuve."
+    - "À l'été 2026, pendant mon stage chez Ashini Consultants, j'ai conçu et piloté le Portail TI de l'entreprise, de la première idée jusqu'à la mise en production. Tout le personnel s'en sert, et je l'ai transmis avec un guide et un dossier de reprise pour qu'il continue de vivre sans moi. La même envie m'a poussé à lancer Convivio, une plateforme de gestion d'événements que je fais grandir en dehors de mes cours. Et à l'automne 2026, j'ai dirigé une équipe de huit personnes jusqu'à la livraison d'un jumeau numérique, jalons tenus et tests à l'appui."
+    - "J'aime autant expliquer que construire. J'accompagne des élèves du secondaire en mathématiques, j'ai animé des séances de dépannage dans un cours d'équations différentielles à l'UQAC, et je suis allé présenter le génie informatique à des jeunes lors de l'atelier ZigZag 2026. Comme assistant de recherche, je prépare les données d'une revue de littérature de plus de 12 000 références."
+    - "Ma règle de travail tient en une phrase : une affirmation se prouve. Chaque chiffre de ce site renvoie à un document ou à du code, et le site lui-même ne se publie que si tous ses tests passent. Je cherche un stage d'été 2027 où mettre cette rigueur et cette énergie au service d'une équipe."
+  en:
+    - "What drives me is watching an idea turn into a tool that people actually use. I started computer engineering at UQAC in August 2024 with that goal, and every project since has been a chance to put it to the test."
+    - "In Summer 2026, during my internship at Ashini Consultants, I designed and led the company's IT portal from the first idea to production. All staff use it, and I handed it over with a user guide and a takeover file so it keeps running without me. The same drive led me to launch Convivio, an event management platform I keep growing outside my classes. And in Fall 2026, I led a team of eight to deliver a digital twin, with milestones met and tests to back it up."
+    - "I enjoy explaining as much as building. I tutor high school students in mathematics, I ran help sessions for a differential equations course at UQAC, and I presented computer engineering to teenagers at the ZigZag 2026 workshop. As a research assistant, I prepare the data for a literature review of more than 12,000 references."
+    - "My working rule fits in one sentence: a claim needs proof. Every figure on this site links to a document or to code, and the site itself only goes live if all of its tests pass. I am looking for a Summer 2027 internship where I can bring this rigour and this energy to a team."
 
 chiffres:
   - valeur: "8"
@@ -110,44 +123,59 @@ experiences:
     periode: { fr: Depuis l'automne 2025, en: Since Fall 2025 }
     debut: "2025-09"
     visibilite: public
+    cv:
+      fr: "Volet données d'une revue de littérature : corpus d'environ 12 500 références (Zotero), conversion des PDF en Markdown, détection de la langue et des mots-clés, déduplication par expressions régulières, préparation d'une analyse par grands modèles de langage sur la grappe Rorqual."
+      en: "Data work for a literature review: corpus of about 12,500 references (Zotero), PDF to Markdown conversion, language and keyword detection, regex deduplication, preparation of a large language model analysis on the Rorqual cluster."
     description:
-      fr: "Volet données d'une revue de littérature à grande échelle : constitution et nettoyage d'un corpus d'environ 12 500 entrées dans Zotero, conversion des PDF en Markdown, détection de la langue et des mots-clés, exclusion des doublons par expressions régulières, préparation de l'analyse par grands modèles de langage sur la grappe de calcul Rorqual de l'Alliance."
-      en: "Data work for a large-scale literature review: building and cleaning a corpus of about 12,500 records in Zotero, converting PDFs to Markdown, language and keyword detection, regex-based deduplication, and preparing large language model analysis on the Alliance's Rorqual cluster."
+      fr: "Je m'occupe du volet données d'une revue de littérature à grande échelle. J'ai constitué et nettoyé un corpus d'environ 12 500 références dans Zotero, converti les PDF en texte exploitable (Markdown), repéré automatiquement la langue et les mots-clés de chaque document et éliminé les doublons à l'aide d'expressions régulières. Ces données préparent une analyse par grands modèles de langage sur Rorqual, une grappe de calcul de l'Alliance de recherche numérique du Canada."
+      en: "I handle the data side of a large-scale literature review. I built and cleaned a corpus of about 12,500 references in Zotero, converted the PDFs into usable text (Markdown), automatically detected each document's language and keywords, and removed duplicates with regular expressions. This data prepares a large language model analysis on Rorqual, a computing cluster of the Digital Research Alliance of Canada."
   - cle: ashini
     poste: { fr: Stagiaire en qualité, en: Quality intern }
     organisation: Ashini Consultants, Chicoutimi
     periode: { fr: Été 2026, en: Summer 2026 }
     debut: "2026-05"
     visibilite: public
+    cv:
+      fr: "Conception, mise en production et passation du Portail TI (parc informatique et soutien technique), utilisé par tout le personnel. Outils qualité ISO 9001, politique de confidentialité (Loi 25), audit de sécurité, appui à un audit externe."
+      en: "Designed, deployed and handed over the company IT portal (asset management and help desk), used by all staff. ISO 9001 quality tools, privacy policy (Quebec Law 25), security audit, support to an external audit."
     description:
-      fr: "Stage en qualité ISO. Réalisation principale : conception, développement, mise en production et passation du Portail TI de l'entreprise, un système de gestion du parc informatique et de soutien technique utilisé par tout le personnel. Aussi : outils du système qualité ISO 9001, politique de protection des renseignements personnels (Loi 25), documentation de l'environnement, audit de sécurité, appui à un audit externe."
-      en: "ISO quality internship. Main achievement: designed, built, deployed and handed over the company's IT portal, an IT asset management and help desk system used by all staff. Also: ISO 9001 quality system tools, a privacy policy under Quebec's Law 25, environment documentation, a security audit, and support to an external audit."
+      fr: "Engagé comme stagiaire en qualité ISO, j'ai aussi relevé un vrai défi logiciel. L'entreprise suivait son parc informatique et ses demandes de soutien dans des fichiers dispersés : j'ai conçu le Portail TI pour tout réunir, je l'ai mis en production et je l'ai transmis avec un guide et un dossier de reprise. Tout le personnel l'utilise. J'ai aussi contribué au système qualité ISO 9001, préparé une politique de protection des renseignements personnels conforme à la Loi 25, documenté l'environnement informatique, mené un audit de sécurité et appuyé un audit externe."
+      en: "Hired as an ISO quality intern, I also took on a real software challenge. The company tracked its IT assets and support requests in scattered files, so I designed the IT portal to bring everything together, put it into production and handed it over with a user guide and a takeover file. All staff use it. I also contributed to the ISO 9001 quality system, prepared a privacy policy compliant with Quebec's Law 25, documented the IT environment, ran a security audit and supported an external audit."
   - cle: aide-pedagogique
     poste: { fr: Aide pédagogique en mathématiques, en: Mathematics teaching assistant }
     organisation: Université du Québec à Chicoutimi
     periode: { fr: Hiver 2026, en: Winter 2026 }
     debut: "2026-01"
     visibilite: public
+    cv:
+      fr: "Séances de dépannage pour les étudiants du cours 8MAP120 Équations différentielles et séries de Fourier."
+      en: "Help sessions for students in 8MAP120 Differential Equations and Fourier Series."
     description:
-      fr: "Séances de dépannage dans le cours 8MAP120 Équations différentielles et séries de Fourier."
-      en: "Help sessions for the course 8MAP120 Differential Equations and Fourier Series."
+      fr: "J'ai animé des séances de dépannage pour les étudiants du cours 8MAP120 Équations différentielles et séries de Fourier. Aider quelqu'un à débloquer un problème m'oblige à comprendre la matière assez bien pour l'expliquer simplement."
+      en: "I ran help sessions for students in 8MAP120 Differential Equations and Fourier Series. Helping someone get unstuck forces me to understand the material well enough to explain it simply."
   - cle: tutorat
     poste: { fr: Tuteur en mathématiques, en: Mathematics tutor }
     organisation: Accompagnement scolaire
     periode: { fr: Automne 2025 et hiver 2026, en: Fall 2025 and Winter 2026 }
     debut: "2025-09"
     visibilite: public
+    cv:
+      fr: "Tutorat individuel en mathématiques d'élèves de secondaire 4 et 5. Invité à l'atelier ZigZag 2026 pour présenter le génie informatique à des élèves du secondaire."
+      en: "One-on-one math tutoring for grade 10 and 11 students. Invited to the ZigZag 2026 workshop to present computer engineering to high school students."
     description:
-      fr: "Tutorat individuel d'élèves de secondaire 4 et 5. Aussi : invité à l'atelier ZigZag 2026 pour présenter le programme de génie informatique à des élèves du secondaire."
-      en: "One-on-one tutoring of grade 10 and 11 students. Also invited to the ZigZag 2026 workshop to present the computer engineering program to high school students."
+      fr: "J'accompagne individuellement des élèves de secondaire 4 et 5 en mathématiques, au rythme de chacun. J'ai aussi été invité à l'atelier ZigZag 2026 pour présenter le programme de génie informatique à des élèves du secondaire et leur montrer concrètement à quoi ressemble ce domaine."
+      en: "I tutor grade 10 and 11 students one-on-one in mathematics, at each student's own pace. I was also invited to the ZigZag 2026 workshop to present the computer engineering program to high school students and show them what the field really looks like."
   - cle: tigre-geant
     poste: { fr: Commis d'entrepôt, en: Warehouse clerk }
     organisation: Tigre Géant, Chicoutimi
     periode: { fr: Jusqu'en 2026, en: Until 2026 }
     debut: "2024-09"
     visibilite: cv
+    cv:
+      fr: "Réception, rangement et préparation de la marchandise, en parallèle de mes études."
+      en: "Receiving, storing and preparing merchandise while studying."
     description:
-      fr: "Réception, rangement et préparation de la marchandise, en parallèle des études."
+      fr: "Réception, rangement et préparation de la marchandise, en parallèle de mes études."
       en: "Receiving, storing and preparing merchandise while studying."
 
 # Contenu propre au CV (le site a ses études de cas).

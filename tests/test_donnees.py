@@ -63,6 +63,9 @@ def test_textes_bilingues_complets(profil):
         assert set(texte) == {"fr", "en"}, chemin
         if chemin.endswith(".ordre"):  # ordre d'affichage par langue : des nombres
             assert all(isinstance(v, int) for v in texte.values()), chemin
+        elif chemin.endswith(".recit"):  # récit : autant de paragraphes dans chaque langue
+            assert len(texte["fr"]) == len(texte["en"]), chemin
+            assert all(isinstance(p, str) and p.strip() for v in texte.values() for p in v), chemin
         else:
             assert all(isinstance(v, str) and v.strip() for v in texte.values()), chemin
 
@@ -76,3 +79,27 @@ def test_donnees_structurees_person(page, site_url, profil):
         assert len(personnes) == 1, chemin
         assert personnes[0]["name"] == profil["nom"]
         assert profil["github"] in personnes[0]["sameAs"]
+
+
+COURRIEL = "christiankevinsawadogo@gmail.com"
+
+
+def test_courriel_de_contact_partout(page, site_url, urls_du_plan, profil):
+    """Un seul courriel, celui de profil.yaml, sur chaque page et dans chaque lien mailto."""
+    assert profil["courriel"] == COURRIEL
+    for chemin in urls_du_plan:
+        page.goto(site_url + chemin)
+        liens = page.eval_on_selector_all("a[href^='mailto:']", "els => els.map(e => e.getAttribute('href'))")
+        assert liens, chemin
+        assert all(l == "mailto:" + COURRIEL for l in liens), (chemin, liens)
+        assert "christiansawadogo@" not in page.content(), chemin
+
+
+def test_recit_affiche_sur_l_accueil(page, site_url, profil):
+    """Le récit de profil.yaml est raconté sur l'accueil, en entier, dans chaque langue."""
+    for lang, chemin in (("fr", "/"), ("en", "/en/")):
+        paragraphes = profil["recit"][lang]
+        assert len(paragraphes) >= 3, lang
+        page.goto(site_url + chemin)
+        affiches = page.locator("#histoire p").all_inner_texts()
+        assert affiches == paragraphes, chemin

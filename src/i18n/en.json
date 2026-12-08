@@ -8,7 +8,7 @@
   "nav.contact": "Contact",
   "nav.autre_langue": "Français",
   "nav.autre_langue_court": "FR",
-  "pied.titre": "Let's talk about an internship",
-  "pied.texte": "I am looking for a Summer 2027 computer engineering internship. Email me, I reply quickly.",
+  "pied.titre": "Let's talk about your team",
+  "pied.texte": "Looking for a computer engineering intern for Summer 2027? I would love to talk with you. Write to me and I will get back to you quickly.",
   "pied.mention": "Built with Astro and tested automatically on every change."
 }

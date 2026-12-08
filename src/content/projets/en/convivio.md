@@ -2,7 +2,7 @@
 lang: en
 cle: convivio
 titre: Convivio, event management platform
-resume: "A multi-tenant SaaS platform in production: invitations with signed QR codes, RSVPs, seating plans, group gifts, photo gallery and check-in at the door."
+resume: "My personal project, in production: a platform that follows an event from the first invitation to the scan at the door, with RSVPs, seating plans, a gift pool and a photo gallery."
 role: "Product, architecture and direction; code written with Claude Code under my direction"
 equipe: 1
 periode: "2026"
@@ -21,32 +21,34 @@ preuves:
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/backend/tests
 ---
 
-## Context and problem
+## The story
 
-Organizing a wedding or a gala often means keeping the guest list in a spreadsheet, sending invitations one by one, not knowing who will really come and improvising check-in at the door. Convivio replaces that with a single cycle: the invitation goes out with a signed QR code, the guest confirms, the organizer watches the seating plan fill up, and on the night guests are scanned at the door.
+Planning a wedding or a gala often means juggling a guest list in a spreadsheet, sending invitations one by one, never really knowing who will come and improvising at the door. I wanted to replace that patchwork with one simple flow: the invitation goes out with a signed QR code, the guest confirms in seconds, the organizer watches the seating plan fill up, and on the night, guests are scanned at the entrance.
+
+That is how Convivio started. It is a personal project I keep growing outside my classes, and a multi-tenant SaaS platform: many organizers use it at the same time, each in their own space.
 
 ## My role
 
 I designed the product and the architecture and I direct the development. The code is written with Claude Code under my direction. I do the reviews, the testing and the deployment. I also designed the interface of every page.
 
-## Decisions
+## The choices that mattered
 
-Every important decision is recorded with its trigger.
+I write every important decision in a log, together with what triggered it. Three examples:
 
-1. **A task queue for invitation generation** (ADR-001): image generation blocked the server during bulk sends. Decision: an RQ queue on the Redis already in production, simpler than Celery. Implementation deferred until the first send above 200 invitations.
-2. **Group gifts through Stripe Connect** (ADR-002): collecting guests' money on the platform account carried regulatory and tax risks. Decision: each organizer has their own account and the platform only takes its fee.
-3. **Reuse the existing stack** (ADR-003): the future memory wall imports no new technology; every need maps to a component already in service.
+1. **A job queue for generating invitations** (ADR-001). During bulk sends, image generation blocked the server. I chose an RQ queue on the Redis instance already in place, simpler than Celery, and decided to implement it only at the first send of more than 200 invitations.
+2. **A gift pool through Stripe Connect** (ADR-002). Routing guests' money through the platform's account carried regulatory and tax risks. Each organizer therefore has their own account, and the platform only takes its fee.
+3. **Nothing new without a need** (ADR-003). For the upcoming memories gallery, no additional technology: every need is covered by a building block already in service.
 
-## Quality
+## Making sure it works
 
-- About 150 automated server tests (pytest).
+- About 150 automated server-side tests (pytest).
 - Operations documents: runbook, security note, data protection compliance.
-- Docker Compose deployment behind Caddy with automatic TLS, error tracking and self-hosted analytics.
+- Deployment with Docker Compose behind Caddy, with automatic TLS certificates, error tracking and self-hosted analytics.
 
-## Outcome
+## The outcome
 
-Convivio runs on conviviotech.com. Next step: continuous integration running the tests on every change.
+Convivio is live at conviviotech.com. Next step: continuous integration that runs the tests on every change, as in my other projects.
 
 ## What I learned
 
-Recording a decision with its trigger lets you defer it without forgetting it.
+Writing a decision down with its trigger lets you postpone it without forgetting it: you know exactly when to come back to it.

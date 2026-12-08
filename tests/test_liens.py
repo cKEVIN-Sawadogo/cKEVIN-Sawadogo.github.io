@@ -1,9 +1,9 @@
 """Liens internes valides, ancienne adresse redirigée, gabarit d'étude de cas respecté."""
 
-SECTIONS_FR = ["En bref", "Le contexte et le problème", "Mon rôle", "Les décisions",
-               "La qualité", "Le résultat", "Ce que j’en retiens", "Les preuves"]
-SECTIONS_EN = ["At a glance", "Context and problem", "My role", "Decisions",
-               "Quality", "Outcome", "What I learned", "Evidence"]
+SECTIONS_FR = ["En bref", "L’histoire", "Mon rôle", "Les choix qui ont compté",
+               "Vérifier que ça marche", "Le résultat", "Ce que j’en retiens", "Les preuves"]
+SECTIONS_EN = ["At a glance", "The story", "My role", "The choices that mattered",
+               "Making sure it works", "The outcome", "What I learned", "Evidence"]
 
 
 def test_aucun_lien_interne_casse(page, site_url, urls_du_plan):

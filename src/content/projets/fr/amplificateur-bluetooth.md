@@ -2,7 +2,7 @@
 lang: fr
 cle: amplificateur-bluetooth
 titre: Amplificateur audio Bluetooth sur circuit imprimé
-resume: "Un amplificateur stéréo Bluetooth sur circuit imprimé quatre couches, du schéma à la carte fabriquée en usine et mesurée à l'oscilloscope."
+resume: "Du schéma jusqu'à la carte sortie d'usine et mesurée à l'oscilloscope : un amplificateur stéréo Bluetooth sur circuit imprimé à quatre couches, conçu en binôme."
 role: Co-concepteur, en binôme avec Jérémie Arno Soppewe Tchawou
 equipe: 2
 periode: Hiver 2026
@@ -19,25 +19,27 @@ preuves:
     surDemande: true
 ---
 
-## Le contexte et le problème
+## L’histoire
 
-Le cours demandait de concevoir un vrai circuit imprimé à partir d'un cahier des charges : un amplificateur audio qui reçoit la musique d'un téléphone par Bluetooth, alimenté par USB-C, avec un interrupteur, un voyant et une molette de volume.
+Ce cours m'a fait sortir de l'écran. Le défi : concevoir un vrai circuit imprimé à partir d'un cahier des charges, puis le faire fabriquer. Notre produit est un amplificateur audio qui reçoit la musique d'un téléphone par Bluetooth, s'alimente par USB-C et offre un interrupteur, un voyant et une molette de volume.
+
+Tenir dans ses mains une carte que l'on a dessinée, puis la voir fonctionner, est une satisfaction particulière. C'est aussi un rappel utile : en électronique, une erreur de conception ne se corrige pas d'un simple commit.
 
 ## Mon rôle
 
-Projet mené en binôme avec Jérémie Arno Soppewe Tchawou, du choix des composants jusqu'aux mesures sur la carte fabriquée.
+J'ai mené ce projet en binôme avec Jérémie Arno Soppewe Tchawou, du choix des composants jusqu'aux mesures sur la carte fabriquée.
 
-## Les décisions
+## Les choix qui ont compté
 
-1. **Un ESP32 comme cœur du système** : il reçoit le son en Bluetooth et le transmet en numérique (I2S), sans convertisseur supplémentaire.
-2. **Deux amplificateurs MAX98357A**, un par canal : ils reçoivent directement le signal numérique et attaquent les haut-parleurs.
-3. **Quatre couches avec plans de masse** et des points de test sur la carte, pour réduire le bruit et pouvoir diagnostiquer la carte une fois fabriquée.
+1. **Un ESP32 au cœur du système.** Il reçoit le son en Bluetooth et le transmet directement en numérique (I2S), sans convertisseur supplémentaire.
+2. **Deux amplificateurs MAX98357A**, un par canal. Ils reçoivent ce signal numérique et alimentent directement les haut-parleurs.
+3. **Quatre couches avec des plans de masse, et des points de test sur la carte.** Les plans de masse réduisent le bruit ; les points de test permettent de diagnostiquer la carte une fois fabriquée.
 
 <figure><img src="/images/ampli-bluetooth-routage.webp" alt="Routage de la couche supérieure du circuit imprimé dans Altium, pistes rouges sur fond noir" loading="lazy"><figcaption>Routage de la couche supérieure dans Altium Designer.</figcaption></figure>
 
-## La qualité
+## Vérifier que ça marche
 
-Vérification des règles de conception (DRC) et revue avec des listes de contrôle avant l'envoi en fabrication. Une fois la carte reçue, mesure des alimentations à l'oscilloscope : 3,3 V et 5 V conformes.
+Avant l'envoi en fabrication, la carte a passé la vérification automatique des règles de conception (DRC) et une revue avec des listes de contrôle. Une fois la carte reçue, nous avons mesuré les alimentations à l'oscilloscope : le 3,3 V et le 5 V étaient conformes.
 
 <figure><img src="/images/ampli-bluetooth-mesure-3v3.webp" alt="Oscilloscope Rigol affichant la mesure de l'alimentation 3,3 V de la carte" loading="lazy"><figcaption>Mesure de l'alimentation 3,3 V sur la carte fabriquée.</figcaption></figure>
 
@@ -45,6 +47,6 @@ Vérification des règles de conception (DRC) et revue avec des listes de contr�
 
 Une carte fabriquée et assemblée en usine, fonctionnelle, avec un suivi des coûts de fabrication.
 
-## Ce que j'en retiens
+## Ce que j’en retiens
 
-Livrer un produit fini oblige à penser dès le schéma à la fabrication et au diagnostic.
+Livrer un produit physique oblige à penser dès le schéma à sa fabrication et à son diagnostic. Je garde ce réflexe en logiciel : prévoir dès le départ comment on vérifiera que tout fonctionne.

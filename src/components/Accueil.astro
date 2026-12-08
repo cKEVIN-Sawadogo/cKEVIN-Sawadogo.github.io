@@ -16,8 +16,8 @@ const experiences = p.experiences
     <h1>{p.nom}</h1>
     <p class="intro">
       {fr
-        ? "Étudiant au baccalauréat en génie informatique. Je dirige des projets logiciels en équipe, je conçois leur architecture et je livre du code testé. Je cherche un stage d'été 2027, puis un premier emploi à la fin de mon baccalauréat."
-        : "Computer engineering student. I lead software projects in teams, design their architecture and ship tested code. I am looking for a Summer 2027 internship, then a first job after graduation."}
+        ? "Étudiant en génie informatique, j'aime transformer une idée en un outil que des gens utilisent vraiment. Je dirige des projets en équipe, je conçois leur architecture et je livre du code testé. Je cherche un stage d'été 2027, puis un premier emploi à la fin de mon baccalauréat."
+        : "A computer engineering student who loves turning an idea into a tool people actually use. I lead projects in teams, design their architecture and ship tested code. I am looking for a Summer 2027 internship, then a first job after graduation."}
     </p>
     <div class="boutons">
       <a class="bouton" href={`mailto:${p.courriel}`}>{fr ? "Me contacter" : "Contact me"}</a>
@@ -39,10 +39,17 @@ const experiences = p.experiences
   </ul>
 </div>
 
+<section id="histoire">
+  <div class="conteneur recit">
+    <h2>{fr ? "Mon histoire" : "My story"}</h2>
+    {p.recit[lang].map((para) => <p>{para}</p>)}
+  </div>
+</section>
+
 <section id="competences">
   <div class="conteneur">
     <h2>{fr ? "Ce que je sais faire, avec les preuves" : "What I can do, with evidence"}</h2>
-    <p class="sous-titre">{fr ? "Chaque compétence renvoie à des documents et à du code réels." : "Each skill links to real documents and code."}</p>
+    <p class="sous-titre">{fr ? "Je ne vous demande pas de me croire sur parole : chaque compétence renvoie à des documents et à du code réels." : "No need to take my word for it: each skill links to real documents and code."}</p>
     <div class="grille-2">
       {competences.map((c) => (
         <article class="carte" data-competence>

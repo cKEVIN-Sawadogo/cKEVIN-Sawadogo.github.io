@@ -152,3 +152,4 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 .fiche-cours .code { color: var(--accent); margin-right: 6px; }
 .fiche-cours dt { font-weight: 600; color: var(--encre); margin-top: 6px; }
 .fiche-cours dd { margin: 2px 0 0; }
+.recit p { max-width: 720px; font-size: 18px; line-height: 1.7; margin: 0 0 18px; }

@@ -2,7 +2,7 @@
 lang: fr
 cle: convivio
 titre: Convivio, plateforme de gestion d'événements
-resume: "Une plateforme SaaS multi-locataire en production : invitations à code QR signé, confirmations de présence, plan de table, cagnotte, galerie photo et pointage à l'entrée."
+resume: "Mon projet personnel, en production : une plateforme qui accompagne un événement du premier carton d'invitation jusqu'au scan à l'entrée, avec confirmations de présence, plan de table, cagnotte et galerie photo."
 role: "Produit, architecture et pilotage ; code écrit avec Claude Code sous ma direction"
 equipe: 1
 periode: "2026"
@@ -21,32 +21,34 @@ preuves:
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/backend/tests
 ---
 
-## Le contexte et le problème
+## L’histoire
 
-Organiser un mariage ou un gala, c'est souvent tenir une liste d'invités dans un tableur, envoyer les invitations une par une, ne pas savoir qui vient vraiment et improviser le contrôle à la porte. Convivio remplace ce bricolage par un seul cycle : l'invitation part avec un code QR signé, l'invité confirme, l'organisateur voit son plan de table se remplir, et le soir venu on scanne à l'entrée.
+Organiser un mariage ou un gala, c'est souvent jongler avec une liste d'invités dans un tableur, envoyer les invitations une à une, ne jamais savoir qui vient vraiment et improviser le contrôle à la porte. J'ai eu envie de remplacer ce bricolage par un parcours simple : l'invitation part avec un code QR signé, l'invité confirme en quelques secondes, l'organisateur voit son plan de table se remplir, et le soir venu, on scanne les invités à l'entrée.
+
+Convivio est né de cette envie. C'est un projet personnel que je fais grandir en dehors de mes cours, et une plateforme SaaS multi-locataire : plusieurs organisateurs s'en servent en même temps, chacun dans son propre espace.
 
 ## Mon rôle
 
 J'ai conçu le produit et l'architecture et je pilote le développement. Le code est écrit avec Claude Code sous ma direction. Je fais les revues, les tests et le déploiement. J'ai aussi conçu les interfaces de toutes les pages.
 
-## Les décisions
+## Les choix qui ont compté
 
-Chaque décision importante est écrite dans un registre, avec son déclencheur.
+J'écris chaque décision importante dans un registre, avec ce qui l'a déclenchée. Trois exemples :
 
-1. **File de tâches pour la génération des invitations** (ADR-001) : la génération d'images bloquait le serveur lors d'un envoi groupé. Décision : une file RQ sur le Redis déjà en place, plus simple que Celery. Mise en œuvre différée jusqu'au premier envoi de plus de 200 invitations.
-2. **Cagnotte par Stripe Connect** (ADR-002) : encaisser l'argent des invités sur le compte de la plateforme exposait à des risques réglementaires et fiscaux. Décision : chaque organisateur a son propre compte, la plateforme ne prélève que sa commission.
-3. **Réutiliser la pile existante** (ADR-003) : pour la future galerie de souvenirs, aucune nouvelle technologie importée ; chaque besoin est couvert par une brique déjà en service.
+1. **Une file d'attente pour générer les invitations** (ADR-001). Lors d'un envoi groupé, la création des images bloquait le serveur. J'ai choisi une file RQ sur le Redis déjà en place, plus simple que Celery, et j'ai décidé de ne la mettre en œuvre qu'au premier envoi de plus de 200 invitations.
+2. **Une cagnotte par Stripe Connect** (ADR-002). Faire transiter l'argent des invités par le compte de la plateforme posait des risques réglementaires et fiscaux. Chaque organisateur a donc son propre compte, et la plateforme ne prélève que sa commission.
+3. **Rien de nouveau sans nécessité** (ADR-003). Pour la future galerie de souvenirs, aucune technologie supplémentaire : chaque besoin est couvert par une brique déjà en service.
 
-## La qualité
+## Vérifier que ça marche
 
 - Environ 150 tests automatisés côté serveur (pytest).
-- Documents d'exploitation : procédure d'exploitation, note de sécurité, conformité à la protection des données.
-- Déploiement par Docker Compose derrière Caddy, avec certificats TLS automatiques, suivi des erreurs et mesure d'audience auto-hébergée.
+- Des documents d'exploitation : procédure d'exploitation, note de sécurité, conformité en matière de protection des données.
+- Un déploiement par Docker Compose derrière Caddy, avec certificats TLS automatiques, suivi des erreurs et mesure d'audience auto-hébergée.
 
 ## Le résultat
 
-Convivio est en exploitation sur conviviotech.com. Prochaine étape : une intégration continue qui lance les tests à chaque modification.
+Convivio est en ligne sur conviviotech.com. Prochaine étape : une intégration continue qui lance les tests à chaque modification, comme pour mes autres projets.
 
-## Ce que j'en retiens
+## Ce que j’en retiens
 
-Écrire une décision avec son déclencheur permet de la différer sans l'oublier.
+Écrire une décision avec son déclencheur permet de la reporter sans l'oublier : on sait exactement quand y revenir.

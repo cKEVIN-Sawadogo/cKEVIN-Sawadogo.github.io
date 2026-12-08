@@ -2,7 +2,7 @@
 lang: en
 cle: amplificateur-bluetooth
 titre: Bluetooth audio amplifier on a printed circuit board
-resume: "A stereo Bluetooth amplifier on a four-layer PCB, from schematic to a factory-made board measured on the oscilloscope."
+resume: "From the schematic to a factory-made board measured on the oscilloscope: a stereo Bluetooth amplifier on a four-layer PCB, designed as a pair."
 role: Co-designer, with Jérémie Arno Soppewe Tchawou
 equipe: 2
 periode: Winter 2026
@@ -19,32 +19,34 @@ preuves:
     surDemande: true
 ---
 
-## Context and problem
+## The story
 
-The course required designing a real printed circuit board from a specification: an audio amplifier that receives music from a phone over Bluetooth, powered by USB-C, with a switch, a status LED and a volume knob.
+This course took me away from the screen. The challenge: design a real printed circuit board from a set of requirements, then have it manufactured. Our product is an audio amplifier that receives music from a phone over Bluetooth, is powered through USB-C, and has a power switch, an indicator light and a volume knob.
+
+Holding a board you drew yourself, then seeing it work, is a special kind of satisfaction. It is also a useful reminder: in electronics, a design mistake cannot be fixed with a simple commit.
 
 ## My role
 
-A two-person project with Jérémie Arno Soppewe Tchawou, from component selection to measurements on the manufactured board.
+I carried this project with Jérémie Arno Soppewe Tchawou, from component selection to measurements on the manufactured board.
 
-## Decisions
+## The choices that mattered
 
-1. **An ESP32 at the core**: it receives audio over Bluetooth and outputs it digitally (I2S), with no extra converter.
-2. **Two MAX98357A amplifiers**, one per channel: they take the digital signal directly and drive the speakers.
-3. **Four layers with ground planes** and test points on the board, to reduce noise and diagnose the board once manufactured.
+1. **An ESP32 at the heart of the system.** It receives audio over Bluetooth and passes it on digitally (I2S), with no extra converter.
+2. **Two MAX98357A amplifiers**, one per channel. They take that digital signal and drive the speakers directly.
+3. **Four layers with ground planes, and test points on the board.** The ground planes reduce noise; the test points make the board easy to diagnose once manufactured.
 
-<figure><img src="/images/ampli-bluetooth-routage.webp" alt="Top layer routing of the PCB in Altium, red traces on a black background" loading="lazy"><figcaption>Top layer routing in Altium Designer.</figcaption></figure>
+<figure><img src="/images/ampli-bluetooth-routage.webp" alt="Top layer routing of the printed circuit board in Altium, red traces on a black background" loading="lazy"><figcaption>Top layer routing in Altium Designer.</figcaption></figure>
 
-## Quality
+## Making sure it works
 
-Design rule check (DRC) and checklist review before sending to manufacturing. Once the board arrived, the power rails were measured on the oscilloscope: 3.3 V and 5 V as specified.
+Before manufacturing, the board passed the automatic design rule check (DRC) and a checklist review. Once the board arrived, we measured the power rails with an oscilloscope: the 3.3 V and 5 V rails were within spec.
 
-<figure><img src="/images/ampli-bluetooth-mesure-3v3.webp" alt="Rigol oscilloscope showing the board's 3.3 V supply measurement" loading="lazy"><figcaption>Measuring the 3.3 V rail on the manufactured board.</figcaption></figure>
+<figure><img src="/images/ampli-bluetooth-mesure-3v3.webp" alt="Rigol oscilloscope showing the measurement of the board's 3.3 V rail" loading="lazy"><figcaption>Measuring the 3.3 V rail on the manufactured board.</figcaption></figure>
 
-## Outcome
+## The outcome
 
-A working board, manufactured and assembled at the factory, with manufacturing costs tracked.
+A board manufactured and assembled at the factory, working, with manufacturing costs tracked.
 
 ## What I learned
 
-Shipping a finished product forces you to think about manufacturing and diagnostics from the schematic on.
+Shipping a physical product forces you to think about manufacturing and diagnosis from the very first schematic. I keep that habit in software: plan from the start how you will check that everything works.
