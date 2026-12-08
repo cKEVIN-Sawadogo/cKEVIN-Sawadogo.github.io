@@ -22,6 +22,8 @@ preuves:
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/docs
   - libelle: Server tests
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/backend/tests
+  - libelle: Continuous integration
+    url: https://github.com/cKEVIN-Sawadogo/convivio/blob/main/.github/workflows/ci.yml
 ---
 
 ## The story
@@ -36,7 +38,7 @@ I designed the product and the architecture and I direct the development. The co
 
 ## The choices that mattered
 
-I write every important decision in a log, together with what triggered it. Three examples:
+I write every important decision in a log, together with what triggered it. There are twelve so far; three examples:
 
 1. **A job queue for generating invitations** (ADR-001). During bulk sends, image generation blocked the server. I chose an RQ queue on the Redis instance already in place, simpler than Celery, and decided to implement it only at the first send of more than 200 invitations.
 2. **A gift pool through Stripe Connect** (ADR-002). Routing guests' money through the platform's account carried regulatory and tax risks. Each organizer therefore has their own account, and the platform only takes its fee.
@@ -44,13 +46,14 @@ I write every important decision in a log, together with what triggered it. Thre
 
 ## Making sure it works
 
-- About 150 automated server-side tests (pytest).
-- Operations documents: runbook, security note, data protection compliance.
+- Nearly 700 automated server-side tests (pytest): payments, tenant isolation, QR signing, migrations replayed on simulated production data.
+- About thirty test files for the interface: translation parity, creation flow, scanner, accessibility.
+- Continuous integration runs both suites on every change, plus a weekly dependency audit, even when nobody touches the code.
 - Deployment with Docker Compose behind Caddy, with automatic TLS certificates, error tracking and self-hosted analytics.
 
 ## The outcome
 
-Convivio is live at conviviotech.com. Next step: continuous integration that runs the tests on every change, as in my other projects.
+Convivio is live at conviviotech.com. Its code is public, with its full history since May 2026; only the business, operations and security documents stay private.
 
 ## What I learned
 

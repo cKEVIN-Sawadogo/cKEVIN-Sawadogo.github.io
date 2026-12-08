@@ -22,6 +22,8 @@ preuves:
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/docs
   - libelle: Tests du serveur
     url: https://github.com/cKEVIN-Sawadogo/convivio/tree/main/backend/tests
+  - libelle: Intégration continue
+    url: https://github.com/cKEVIN-Sawadogo/convivio/blob/main/.github/workflows/ci.yml
 ---
 
 ## L’histoire
@@ -36,7 +38,7 @@ J'ai conçu le produit et l'architecture et je pilote le développement. Le code
 
 ## Les choix qui ont compté
 
-J'écris chaque décision importante dans un registre, avec ce qui l'a déclenchée. Trois exemples :
+J'écris chaque décision importante dans un registre, avec ce qui l'a déclenchée. Il y en a douze aujourd'hui ; trois exemples :
 
 1. **Une file d'attente pour générer les invitations** (ADR-001). Lors d'un envoi groupé, la création des images bloquait le serveur. J'ai choisi une file RQ sur le Redis déjà en place, plus simple que Celery, et j'ai décidé de ne la mettre en œuvre qu'au premier envoi de plus de 200 invitations.
 2. **Une cagnotte par Stripe Connect** (ADR-002). Faire transiter l'argent des invités par le compte de la plateforme posait des risques réglementaires et fiscaux. Chaque organisateur a donc son propre compte, et la plateforme ne prélève que sa commission.
@@ -44,13 +46,14 @@ J'écris chaque décision importante dans un registre, avec ce qui l'a déclench
 
 ## Vérifier que ça marche
 
-- Environ 150 tests automatisés côté serveur (pytest).
-- Des documents d'exploitation : procédure d'exploitation, note de sécurité, conformité en matière de protection des données.
+- Près de 700 tests automatisés côté serveur (pytest) : paiements, isolation entre clients, signature des QR, migrations rejouées sur des données de production simulées.
+- Une trentaine de fichiers de tests pour l'interface : parité des traductions, parcours de création, scanner, accessibilité.
+- Une intégration continue qui lance les deux suites à chaque modification, et un audit des dépendances chaque semaine, même quand personne ne touche au code.
 - Un déploiement par Docker Compose derrière Caddy, avec certificats TLS automatiques, suivi des erreurs et mesure d'audience auto-hébergée.
 
 ## Le résultat
 
-Convivio est en ligne sur conviviotech.com. Prochaine étape : une intégration continue qui lance les tests à chaque modification, comme pour mes autres projets.
+Convivio est en ligne sur conviviotech.com. Son code est public, avec tout son historique depuis mai 2026 ; seuls les documents d'affaires, d'exploitation et de sécurité restent privés.
 
 ## Ce que j’en retiens
 
