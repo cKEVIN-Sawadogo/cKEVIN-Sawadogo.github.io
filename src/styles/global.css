@@ -133,6 +133,7 @@ figure.etroite img { max-width: 560px; margin: 0 auto; }
 .langue { font-weight: 600; border: 1px solid var(--ligne); border-radius: 6px; padding: 2px 8px; }
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 main a, td, li, p { overflow-wrap: anywhere; }
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 
 /* Étude de cas : bloc En bref */
 .en-bref { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 24px; }
