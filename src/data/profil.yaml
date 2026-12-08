@@ -2,7 +2,7 @@
 nom: Christian Kevin Sawadogo
 courriel: christiankevinsawadogo@gmail.com
 github: https://github.com/cKEVIN-Sawadogo
-linkedin: null
+linkedin: https://www.linkedin.com/in/christian-kevin-sawadogo/
 ville: Saguenay (Québec), Canada
 
 formation:
@@ -12,6 +12,15 @@ formation:
     etablissement: Université du Québec à Chicoutimi (UQAC)
     debut: "2024-08"
     finPrevue: "2028-04"
+
+# Études avant l'UQAC : imprimées dans le CV pour un parcours sans trou.
+formationAnterieure:
+  - diplome:
+      fr: Mathématiques, physique et sciences de l'ingénieur
+      en: Mathematics, Physics and Engineering Science
+    etablissement: École polytechnique de Ouagadougou
+    debut: "2023-09"
+    fin: "2024-07"
 
 langues:
   - langue: { fr: Français, en: French }
@@ -234,4 +243,5 @@ cv:
         en: "Designed and routed a 4-layer PCB around an ESP32 in Altium; ordered the components and manufacturing from JLCPCB; measured the board."
   outils: [Python, pytest, Playwright, PHP/Laravel, PHPUnit, C++, Java, JavaScript, React, Flask, SQL, Git, GitHub Actions, Docker, Linux, PowerShell]
   certifications:
+    - { fr: "IBM Data Fundamentals (IBM SkillsBuild, 2026)", en: "IBM Data Fundamentals (IBM SkillsBuild, 2026)" }
     - { fr: "Hygiène et salubrité alimentaires (MAPAQ)", en: "Food hygiene and safety (MAPAQ, Quebec)" }
