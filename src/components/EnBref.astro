@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { projet: CollectionEntry<"projets">["data"] }
+const { projet: p } = Astro.props;
+const fr = p.lang === "fr";
+---
+<h2>{fr ? "En bref" : "At a glance"}</h2>
+<dl class="en-bref">
+  <div><dt>{fr ? "Mon rôle" : "My role"}</dt><dd>{p.role}</dd></div>
+  <div><dt>{fr ? "Équipe" : "Team"}</dt><dd>{p.equipe === 1 ? (fr ? "Seul" : "Solo") : `${p.equipe} ${fr ? "personnes" : "people"}`}</dd></div>
+  <div><dt>{fr ? "Période" : "When"}</dt><dd>{p.periode}</dd></div>
+  <div><dt>{fr ? "Contexte" : "Context"}</dt><dd>{p.contexte}</dd></div>
+  <div><dt>{fr ? "Technologies" : "Technologies"}</dt><dd>{p.technologies.join(", ")}</dd></div>
+</dl>

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import CarteProjet from "../components/CarteProjet.astro";
+import { getProfil } from "../lib/profil";
+import Accueil from "../components/Accueil.astro";
+import { t } from "../i18n";
+const lang = "fr";
+const profil = getProfil();
+const personne = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profil.nom,
+  email: "mailto:" + profil.courriel,
+  url: "https://ckevin-sawadogo.github.io/",
+  jobTitle: profil.cv.titre[lang],
+  alumniOf: profil.formation[0].etablissement,
+  sameAs: [profil.github, ...(profil.linkedin ? [profil.linkedin] : [])],
+};
+const projets = (await getCollection("projets", (p) => p.data.lang === lang && p.data.vedette)).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<Base lang={lang} titre={t(lang, "site.titre")} description={t(lang, "site.description")} chemin="/" jsonLd={personne}>
+  <Accueil lang={lang}>
+    <div class="grille-3" slot="projets">{projets.map((p) => <CarteProjet projet={p.data} />)}</div>
+  </Accueil>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { t, autreLangue, cheminEquivalent, lien, type Langue } from "../i18n";
+interface Props { lang: Langue; chemin: string }
+const { lang, chemin } = Astro.props;
+const autre = autreLangue(lang);
+---
+<header class="nav">
+  <div class="conteneur">
+    <a class="marque" href={lien(lang, "/")}>Christian Kevin Sawadogo</a>
+    <nav aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"}>
+      <ul>
+        <li><a href={lien(lang, "/") + "#projets"}>{t(lang, "nav.projets")}</a></li>
+        <li><a href={lien(lang, "/experience/")}>{t(lang, "nav.experience")}</a></li>
+        <li><a href={lien(lang, "/parcours/")}>{t(lang, "nav.parcours")}</a></li>
+        <li><a href={lien(lang, "/") + "#contact"}>{t(lang, "nav.contact")}</a></li>
+        <li>
+          <a class="langue" data-lien-langue href={cheminEquivalent(chemin, autre)} hreflang={autre} lang={autre}>
+            <span aria-hidden="true">{t(lang, "nav.autre_langue_court")}</span>
+            <span class="visuellement-cache">{t(lang, "nav.autre_langue")}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

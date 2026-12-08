@@ -1,0 +1,62 @@
+name: Tests et déploiement
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Dépendances
+        run: |
+          npm ci
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Vérification des types
+        run: npx astro check
+      - name: Construction du site et des CV
+        run: npm run build
+      - name: Suite de tests
+        env:
+          TERMES_INTERDITS: ${{ secrets.TERMES_INTERDITS }}
+        run: pytest -v
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15 autorun
+      - name: Artefact Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deployer:
+    needs: tester
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v5

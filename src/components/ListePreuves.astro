@@ -1,0 +1,10 @@
+---
+interface Props { preuves: { libelle: string; url?: string; surDemande?: true }[]; lang: "fr" | "en" }
+const { preuves, lang } = Astro.props;
+---
+<h2>{lang === "fr" ? "Les preuves" : "Evidence"}</h2>
+<ul class="preuves">
+  {preuves.map((p) => (
+    <li>{p.url ? <a href={p.url}>{p.libelle}</a> : <span>{p.libelle} ({lang === "fr" ? "démonstration sur demande" : "demo on request"})</span>}</li>
+  ))}
+</ul>

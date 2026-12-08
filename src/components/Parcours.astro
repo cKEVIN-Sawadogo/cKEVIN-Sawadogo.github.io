@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import { getProfil } from "../lib/profil";
+import { lien, type Langue } from "../i18n";
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const p = getProfil();
+const f = p.formation[0];
+const ordre = ["A26", "E26", "H26", "A25", "H25", "A24"] as const;
+const nomSession: Record<string, { fr: string; en: string }> = {
+  A24: { fr: "Automne 2024", en: "Fall 2024" }, H25: { fr: "Hiver 2025", en: "Winter 2025" },
+  A25: { fr: "Automne 2025", en: "Fall 2025" }, H26: { fr: "Hiver 2026", en: "Winter 2026" },
+  E26: { fr: "Été 2026", en: "Summer 2026" }, A26: { fr: "Automne 2026", en: "Fall 2026" },
+  H27: { fr: "Hiver 2027", en: "Winter 2027" },
+};
+const cours = (await getCollection("cours", (c) => c.data.lang === lang)).map((c) => c.data);
+const projets = new Set((await getCollection("projets", (x) => x.data.lang === lang)).map((x) => x.data.cle));
+const valides = cours.filter((c) => c.valide);
+const terrain = valides.filter((c) => c.projetLie && projets.has(c.projetLie));
+const fin = new Date(f.finPrevue + "-01").toLocaleDateString(fr ? "fr-CA" : "en-CA", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+<section class="entete">
+  <div class="conteneur">
+    <p class="surtitre">{f.etablissement}</p>
+    <h1>{fr ? "Parcours" : "Education"}</h1>
+    <p class="intro">{f.diplome[lang]}, {fr ? `depuis août 2024, fin prévue en ${fin}` : `since August 2024, expected ${fin}`}. {fr ? `${cours.length} cours suivis, dont un stage.` : `${cours.length} courses taken, including an internship.`}
+      {" "}{p.langues.map((l) => `${l.langue[lang]} (${l.niveau[lang].toLowerCase()})`).join(", ")}.</p>
+  </div>
+</section>
+<div class="conteneur article">
+  <h2>{fr ? "Le fil du parcours" : "Timeline"}</h2>
+  <ol class="frise">
+    {[...ordre].reverse().map((s) => (
+      <li><a href={`#session-${s.toLowerCase()}`}>{nomSession[s][lang]}</a> <span>{cours.filter((c) => c.session === s).length} {fr ? "cours" : "courses"}</span></li>
+    ))}
+  </ol>
+
+  {ordre.map((s) => (
+    <section id={`session-${s.toLowerCase()}`} class="session">
+      <h2>{nomSession[s][lang]}</h2>
+      <ul class="liste-cours">
+        {cours.filter((c) => c.session === s).sort((a, b) => a.sigle.localeCompare(b.sigle)).map((c) => (
+          <li class="fiche-cours" data-cours={c.sigle}>
+            <h3><span class="code">{c.sigle}</span> {c.titre}</h3>
+            {c.valide && (
+              <dl>
+                <dt>{fr ? "Ce que j'y ai fait" : "What I did"}</dt><dd>{c.fait}</dd>
+                <dt>{fr ? "Ce que j'en retiens" : "What I took away"}</dt><dd>{c.retiens}</dd>
+                <dt>{fr ? "Comment je l'applique" : "How I apply it"}</dt><dd>{c.applique}</dd>
+              </dl>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {terrain.length > 0 && (
+    <section>
+      <h2>{fr ? "Du cours au terrain" : "From class to practice"}</h2>
+      <table>
+        <thead><tr><th>{fr ? "Cours" : "Course"}</th><th>{fr ? "Ce que j'en retiens" : "Takeaway"}</th><th>{fr ? "Projet" : "Project"}</th></tr></thead>
+        <tbody>
+          {terrain.map((c) => (
+            <tr><td class="code">{c.sigle}</td><td>{c.retiens}</td><td data-projet-lie><a href={lien(lang, `/projets/${c.projetLie}/`)}>{c.projetLie}</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+</div>
