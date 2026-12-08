@@ -207,7 +207,10 @@ main a, td, li, p { overflow-wrap: anywhere; }
   .grille-2 { grid-template-columns: 1fr; }
   .entete h1 { font-size: var(--taille-3xl); }
   /* En-tête compact : le nom sur une ligne, les liens sur une seule ligne qui défile au besoin. */
-  .nav .conteneur { height: auto; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: var(--espace-2); padding-bottom: var(--espace-2); }
-  .nav nav { width: 100%; overflow-x: auto; position: relative; }
-  .nav ul { gap: 10px; white-space: nowrap; padding: var(--espace-1) 0; font-size: var(--taille-xs); }
+  .nav .conteneur { position: relative; height: auto; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: var(--espace-2); padding-bottom: var(--espace-2); }
+  .nav nav { width: 100%; overflow-x: auto; }
+  .nav ul { gap: var(--espace-3); white-space: nowrap; padding: var(--espace-1) 0; font-size: var(--taille-xs); }
+  /* Le lien de langue remonte à côté du nom : la deuxième ligne garde les quatre liens. */
+  .nav li:has(.langue) { position: absolute; top: var(--espace-2); right: var(--espace-5); }
+  .langue { position: relative; }
 }

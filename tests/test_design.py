@@ -81,10 +81,13 @@ def test_chaque_projet_a_une_vignette(page, site_url):
             assert (img.get_attribute("alt") or "").strip()
 
 
-def test_en_tete_compact_sur_telephone(page, site_url):
+@pytest.mark.parametrize("police", ["systeme", "large"])
+def test_en_tete_compact_sur_telephone(page, site_url, police):
     page.set_viewport_size({"width": 375, "height": 800})
     for chemin in ("/", "/projets/jumeau-numerique/", "/en/education/"):
         page.goto(site_url + chemin)
+        if police == "large":
+            page.add_style_tag(content='*{font-family:"DejaVu Sans",Verdana,sans-serif !important}')
         assert page.locator("header.nav").bounding_box()["height"] <= 96, chemin
 
 
@@ -98,9 +101,13 @@ def test_vignettes_de_taille_raisonnable(page, site_url):
             assert img.bounding_box()["height"] <= 320, chemin
 
 
-def test_liens_de_navigation_tous_visibles_sur_telephone(page, site_url):
+@pytest.mark.parametrize("police", ["systeme", "large"])
+def test_liens_de_navigation_tous_visibles_sur_telephone(page, site_url, police):
     page.set_viewport_size({"width": 375, "height": 800})
     for chemin in ("/", "/en/"):
         page.goto(site_url + chemin)
+        if police == "large":
+            page.add_style_tag(content='*{font-family:"DejaVu Sans",Verdana,sans-serif !important}')
+        assert page.locator("[data-lien-langue]").bounding_box()["x"] + page.locator("[data-lien-langue]").bounding_box()["width"] <= 375, chemin
         largeur_contenu, largeur_visible = page.locator(".nav nav").evaluate("e => [e.scrollWidth, e.clientWidth]")
         assert largeur_contenu <= largeur_visible, (chemin, largeur_contenu, largeur_visible)
